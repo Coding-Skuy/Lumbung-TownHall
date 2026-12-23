@@ -4,7 +4,13 @@
 > Pilih jalan Anda untuk memahami ekosistem ChefGenie.
 >
 > **Tautan ke visi:** Lumbung adalah hulu visi ChefGenie — 40 petani, sortir
-> Grade A/B/C, fee/kg transparan. Lihat [VISI-MISI](../../VISI-MISI.md).
+> Grade A/B/C, fee/kg transparan. Lihat [VISI-MISI](https://github.com/Coding-Skuy/ChefGenie-TownHall/blob/main/VISI-MISI.md).
+
+## Core Bisnis
+
+**Supply & Distribution.** Lumbung mengumpulkan hasil panen petani, menyortirnya, lalu mendistribusikannya.
+
+Penjelasan lengkap: [BRD 00 v1.0.1](./platform/versions/v1.0.1/BRD/00-ikhtisar.md) (draft).
 
 ---
 
@@ -19,7 +25,9 @@ Jelajahi alur bisnis dan operasional divisi:
 - [Keuangan & Model](./keuangan/) — Model bisnis dan struktur biaya
 - [Metrik & KPI](./metrik/) — Ukuran kesuksesan dan target
 
-### Platform ~ Dokumentasi Formal Versi v1.0.0
+### Platform ~ Dokumentasi Formal
+
+Versi koreksi terbaru: [v1.0.1](./platform/versions/v1.0.1/README.md) (draft). Versi beku: v1.0.0, di bawah ini.
 
 Akses dokumentasi tersertifikasi dan versi:
 
@@ -46,7 +54,7 @@ Pantau rencana dan milestone terkini:
 
 ---
 
-**Versi:** v1.0.0 | **Status:** Disetujui | **Terakhir diupdate:** 2026-10-04
+**Versi:** v1.0.0 | **Status:** Disetujui | **Koreksi:** v1.0.1 (draft) | **Terakhir diupdate:** 2026-12-23
 
 
 ## Jalur Segmen Operasional

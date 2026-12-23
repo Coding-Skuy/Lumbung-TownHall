@@ -4,6 +4,10 @@
 
 Dokumen living. Janji v1.0.0 yang sudah beku tidak diubah di sini; perubahan masa depan dirilis sebagai versi baru.
 
+## v1.0.1 — Koreksi Dokumen (draft)
+
+- Memperjelas core bisnis; tanpa fitur baru. Lihat [README v1.0.1](../platform/versions/v1.0.1/README.md).
+
 ## v1.1.0 — Penguatan Pilot
 
 - Tujuan: menekan susut kangkung ke bawah 8 persen dan menstabilkan sinkron offline.
