@@ -21,33 +21,550 @@ Selengkapnya: ${e.url}
 
 #ChefGenie`:`${n}
 
-${e.url}`}(e,a),T=[...S].length,ie=x.batas&&T>x.batas,ae=JSON.stringify([d,p,l,s,x.format]),oe=_?.kunci===ae,se=_?.format===x.format;C.useEffect(()=>(n.current.showModal(),()=>clearTimeout(i.current)),[]),C.useEffect(()=>()=>{_&&URL.revokeObjectURL(_.url)},[_]),C.useEffect(()=>{let t=++r.current,n=setTimeout(async()=>{try{let n=await ye({judul:d.trim()||e.judul,sub:p&&!e.kutipan?e.ringkas:``,kutipan:!!e.kutipan,sumber:e.judul,label:e.label,nama:e.nama,alamat:e.url.replace(/^https:\/\/|\/$/g,``).replace(/\/artikel\/.*/,``),aksen:e.slug===`chefgenie`?`#DCEACD`:e.d.aksen,foto:be[`../aset/${e.slug===`chefgenie`?`hero`:`kartu-${e.slug}`}.webp`]},re.find(e=>e.id===l),x.format,s);t===r.current&&v({url:URL.createObjectURL(n),blob:n,kunci:ae,format:x.format})}catch{t===r.current&&b(`Gambar belum bisa dibuat di peramban ini. Tautan dan caption tetap bisa dibagikan.`)}},120);return()=>clearTimeout(n)},[ae,e]);let E=e=>{b(e),clearTimeout(i.current),i.current=setTimeout(()=>b(``),6e3)},ce=async(e,t)=>E(await O(e)?t:`Belum bisa menyalin otomatis. Pilih teksnya, lalu salin sendiri.`),le=`${e.nama.toLowerCase()}-${s}-${x.format}.png`,ue=()=>{Object.assign(document.createElement(`a`),{href:_.url,download:le}).click()},de={target:`_blank`,rel:`noopener noreferrer`},fe=e=>`tombol ${e?`utama`:`kedua`}`;return w.jsx(`dialog`,{ref:n,className:`studio`,"aria-labelledby":`j-studio`,onClose:t,onClick:e=>e.target===n.current&&n.current.close(),children:w.jsxs(`div`,{className:`studio-isi`,children:[w.jsxs(`div`,{className:`studio-kepala`,children:[w.jsx(`h2`,{id:`j-studio`,children:e.kutipan?`Bagikan kutipan`:`Bagikan ${e.artikel?`artikel`:e.nama}`}),w.jsx(`button`,{type:`button`,className:`tutup-laci`,onClick:()=>n.current.close(),children:`Tutup`})]}),w.jsx(Ce,{nama:`Platform`,daftar:Se.map(e=>[e.id,e.nama]),nilai:a,ubah:o}),w.jsxs(`div`,{className:`studio-badan`,children:[w.jsxs(`div`,{className:`pratinjau`,"data-format":x.format,"aria-busy":!oe,children:[a!==`cerita`&&w.jsxs(`p`,{className:`pratinjau-akun`,children:[w.jsx(ee,{}),w.jsxs(`span`,{children:[w.jsx(`b`,{children:e.nama}),x.nama]})]}),w.jsxs(`div`,{className:`pratinjau-gambar`,style:{aspectRatio:te[x.format].join(`/`)},children:[se&&w.jsx(`img`,{src:_.url,alt:`Pratinjau gambar: ${d}`}),a===`cerita`&&w.jsx(`span`,{className:`stiker`,children:`Stiker tautan di sini`})]}),a!==`cerita`&&w.jsx(`p`,{className:`pratinjau-teks`,children:S})]}),w.jsxs(`div`,{className:`studio-atur`,children:[w.jsx(Ce,{nama:`Tata letak`,daftar:ne,nilai:s,ubah:c}),w.jsx(Ce,{nama:`Warna`,daftar:re.map(t=>[t.id,t.nama,t.bg||(e.slug===`chefgenie`?`#DCEACD`:e.d.aksen)]),nilai:l,ubah:u}),w.jsxs(`label`,{className:`isian`,children:[`Tulisan di gambar`,w.jsx(`textarea`,{rows:`3`,maxLength:`280`,value:d,onChange:e=>f(e.target.value)})]}),!e.kutipan&&w.jsxs(`label`,{className:`centang`,children:[w.jsx(`input`,{type:`checkbox`,checked:p,onChange:e=>m(e.target.checked)}),`Tampilkan ringkasan di gambar`]}),a===`cerita`?w.jsx(`p`,{className:`petunjuk`,children:`Setelah gambar masuk ke Story, tambahkan stiker Tautan dan tempel alamatnya.`}):w.jsxs(`label`,{className:`isian`,children:[`Caption`,w.jsx(`textarea`,{rows:`6`,value:S,onChange:e=>g({...h,[a]:e.target.value})}),x.batas&&w.jsxs(`small`,{className:ie?`lewat`:``,children:[T,` dari `,x.batas,` karakter`]})]}),w.jsxs(`div`,{className:`studio-aksi`,children:[x.teks&&w.jsxs(`a`,{className:fe(!0),href:ie?void 0:x.teks(S),"aria-disabled":ie||void 0,...de,children:[`Kirim ke `,x.nama]}),x.tempel&&w.jsxs(`a`,{className:fe(!0),href:x.tempel(e.url),onClick:()=>ce(S,`Caption disalin. Tempel di kotak kiriman ${x.nama}.`),...de,children:[`Buka `,x.nama]}),w.jsx(`button`,{type:`button`,className:fe(!x.teks&&!x.tempel),disabled:!oe,onClick:async function(){let t=O(a===`cerita`?e.url:S),n=a===`cerita`?`Tautan`:`Caption`;if(D){try{await navigator.share({files:[new File([_.blob],le,{type:`image/png`})]})}catch(e){e.name!==`AbortError`&&E(`Menu berbagi tidak terbuka. Coba unduh gambarnya.`);return}await t&&E(`${n} sudah disalin, tinggal ditempel.`)}else ue(),E(await t?`Gambar diunduh dan ${n.toLowerCase()} disalin.`:`Gambar diunduh.`)},children:D?`Bagikan gambar`:`Unduh gambar`}),w.jsx(`button`,{type:`button`,className:fe(),onClick:()=>a===`cerita`?ce(e.url,`Tautan disalin.`):ce(S,`Caption disalin.`),children:a===`cerita`?`Salin tautan`:`Salin caption`})]}),(x.teks||x.tempel)&&w.jsxs(`p`,{className:`petunjuk`,children:[`Tautan saja menampilkan gambar bawaan halaman. Agar gambar ini yang tampil, `,D?`pilih Bagikan gambar`:`unduh lalu lampirkan`,`.`]}),w.jsx(`p`,{className:`kabar`,role:`status`,children:y})]})]})]})})}var Te=e=>Object.keys(h).find(t=>h[t]===e)??`chefgenie`,Ee=(e,t,n)=>t?{d:e,slug:Te(e),nama:e.nama,judul:t.judul,ringkas:t.ringkas,label:t.kategori,url:`${g(e)}artikel/${t.id}/`,artikel:!0,kutipan:n}:{d:e,slug:Te(e),nama:e.nama,judul:e.judul,ringkas:e.ringkas,label:e.kategori,url:g(e)};function k({d:e,artikel:t,kelas:n=`buka-bagikan`,children:r=`Bagikan`}){let[i,a]=C.useState(null);return w.jsxs(w.Fragment,{children:[w.jsxs(`button`,{className:n,type:`button`,onClick:()=>a(Ee(e,t)),children:[w.jsxs(`svg`,{className:`ikon`,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.7`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:[w.jsx(`circle`,{cx:`18`,cy:`5`,r:`2.6`}),w.jsx(`circle`,{cx:`6`,cy:`12`,r:`2.6`}),w.jsx(`circle`,{cx:`18`,cy:`19`,r:`2.6`}),w.jsx(`path`,{d:`M8.3 10.7l7.4-4.4M8.3 13.3l7.4 4.4`})]}),w.jsx(`span`,{children:r})]}),i&&w.jsx(we,{it:i,tutup:()=>a(null)})]})}var A=new URL(`bakul-DlBhn8rw.webp`,import.meta.url).href,et=()=>w.jsx(`svg`,{className:`panah`,viewBox:`0 0 20 12`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.8`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:w.jsx(`path`,{d:`M1 6h17M13 1l5 5-5 5`})}),tt=({jenis:e=`utama`,panah:t=!0,children:n,...r})=>w.jsxs(`a`,{className:`tombol ${e}`,...r,children:[n,t&&w.jsx(et,{})]}),nt=({children:e,...t})=>w.jsxs(`a`,{className:`tautan`,...t,children:[e,w.jsx(et,{})]}),rt=({children:e,ikon:t=`hemat`})=>w.jsxs(`p`,{className:`lencana`,children:[w.jsx(lt,{n:t}),e]}),it=({judul:e,label:t,children:n,id:r})=>w.jsxs(`div`,{className:`kepala-bagian`,children:[t&&w.jsx(`p`,{className:`label`,children:t}),w.jsx(`h2`,{id:r,children:e}),n&&w.jsx(`p`,{className:`pembuka-teks`,children:n})]});function at({d:e,menu:t,ajakan:n,artikel:r}){let{nama:i}=e,a=C.useRef(null),o=C.useRef(null),[s,c]=C.useState(!1);C.useEffect(()=>{let e=matchMedia(`(min-width: 941px)`),t=()=>e.matches&&a.current?.close(),n=()=>c(scrollY>12),r=e=>{(e.key===`Escape`||e.type===`click`&&!o.current?.contains(e.target))&&o.current?.removeAttribute(`open`)};return n(),e.addEventListener(`change`,t),addEventListener(`scroll`,n,{passive:!0}),addEventListener(`click`,r),addEventListener(`keydown`,r),()=>{e.removeEventListener(`change`,t),removeEventListener(`scroll`,n),removeEventListener(`click`,r),removeEventListener(`keydown`,r)}},[]);let l=()=>a.current.close(),u=Object.entries(h).map(([e,t])=>w.jsxs(`a`,{href:g(t),"aria-current":t.nama===i?`page`:void 0,children:[w.jsx(lt,{n:e}),t.nama]},e));return w.jsxs(`header`,{className:`navbar${s?` turun`:``}${i===`ChefGenie`?``:` padat`}`,children:[w.jsxs(`div`,{className:`wadah`,children:[w.jsxs(`a`,{className:`merek`,href:`#awal`,children:[w.jsx(ee,{}),i===`ChefGenie`?i:w.jsxs(`span`,{children:[i,w.jsx(`small`,{children:`oleh ChefGenie`})]})]}),w.jsxs(`nav`,{"aria-label":`Navigasi utama`,children:[w.jsx(`a`,{href:`#awal`,className:r?void 0:`kini`,children:`Beranda`}),w.jsxs(`details`,{ref:o,children:[w.jsx(`summary`,{children:`Layanan`}),w.jsx(`div`,{className:`menu-layanan`,children:u})]}),t.map(([e,t])=>w.jsx(`a`,{href:e,children:t},e))]}),w.jsx(k,{d:e,artikel:r}),w.jsx(tt,{href:n[0],children:n[1]}),w.jsx(`button`,{className:`buka-laci`,type:`button`,onClick:()=>a.current.showModal(),children:`Menu`})]}),w.jsx(`dialog`,{ref:a,className:`laci`,"aria-label":`Menu`,onClick:e=>e.target===a.current&&l(),children:w.jsxs(`div`,{children:[w.jsx(`button`,{type:`button`,className:`tutup-laci`,onClick:l,children:`Tutup`}),w.jsxs(`nav`,{"aria-label":`Navigasi seluler`,children:[t.map(([e,t])=>w.jsx(`a`,{href:e,onClick:l,children:t},e)),w.jsx(`div`,{className:`laci-layanan`,children:u})]}),w.jsx(tt,{href:n[0],onClick:l,children:n[1]})]})})]})}var ot=({judul:e,teks:t,d:n})=>w.jsx(`section`,{className:`ajakan`,id:`ajakan`,"aria-labelledby":`j-ajakan`,children:w.jsx(`div`,{className:`wadah`,children:w.jsxs(`div`,{className:`spanduk`,children:[w.jsx(`img`,{src:A,alt:``,width:`786`,height:`468`,loading:`lazy`}),w.jsxs(`div`,{children:[w.jsx(`h2`,{id:`j-ajakan`,children:e}),w.jsx(`p`,{children:t}),w.jsx(`p`,{className:`kecil`,children:`Kiriman lewat GitHub bersifat publik dan memerlukan akun.`})]}),w.jsx(tt,{jenis:`emas`,href:v(n),children:`Ikut Membangun`})]})})}),st=({d:e})=>w.jsxs(`footer`,{children:[w.jsxs(`div`,{className:`wadah footer-isi`,children:[w.jsxs(`a`,{className:`merek`,href:e===b?`#awal`:g(b),children:[w.jsx(ee,{}),`ChefGenie`]}),w.jsxs(`nav`,{"aria-label":`Tautan bawah`,children:[e!==b&&w.jsx(`a`,{href:g(b),children:`Beranda ChefGenie`}),w.jsxs(`a`,{href:_(e),children:[`Dokumen `,e.nama]}),w.jsx(`a`,{href:`https://github.com/Coding-Skuy`,children:`Coding Skuy di GitHub`})]})]}),w.jsx(`div`,{className:`wadah`,children:w.jsx(`p`,{className:`kaki`,children:`© 2026 ChefGenie. Semua layanan masih dalam tahap persiapan.`})})]}),ct={hemat:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M12 21C5 17 5 9 12 3c7 6 7 14 0 18Z`}),w.jsx(`path`,{d:`M12 21V10M12 15l3-3`})]}),jabat:w.jsx(w.Fragment,{children:w.jsx(`path`,{d:`M2 7l4-2 5 2 3-1.5 4 1L22 6M2 15l3 1 4 4c1 1 2.5 0 2.5-1 1 1 2.7.5 2.7-1 1.5.6 2.6-.4 2.4-1.7 1.4.2 2.200-1.3 1.4-2.3L13 9.5l-3 2.3c-1.4 1-3-.6-2-2L11 7M22 15l-3.5 1`})}),daur:w.jsx(w.Fragment,{children:w.jsx(`path`,{d:`M8 7l3-4.5h2L16 7M14 7.5l2.5-.2L17 5M18.5 10.5l3 5-1 2.5h-6M16.5 16l-2 2 2 2M10 18H3.5l-1-2.5 3-5M3.3 11.5l2.4-1 1 2.5`})}),perisai:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M12 2.5l8 3v6c0 5-3.3 8.3-8 10-4.7-1.7-8-5-8-10v-6z`}),w.jsx(`path`,{d:`M8.5 12l2.5 2.5 4.5-5`})]}),harga:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M3 12V4h8l10 10-8 8z`}),w.jsx(`circle`,{cx:`7.5`,cy:`8.5`,r:`1.5`}),w.jsx(`path`,{d:`M11 14l3-3`})]}),lumbung:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M3 10h18l-2 10H5z`}),w.jsx(`path`,{d:`M8 10C6 5 9 3 12 3c0 4 0 5-1 7M13 10c0-4 2-6 6-5 0 3-2 5-4 5M4 15h16`})]}),pasaree:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M4 11v9h16v-9`}),w.jsx(`path`,{d:`M4 4h16l2 5a3.3 3.3 0 0 1-6.7 0 3.3 3.3 0 0 1-6.6 0A3.3 3.3 0 0 1 2 9z`})]}),titipo:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M2 5h3l2 10h12l2-7H6`}),w.jsx(`circle`,{cx:`9`,cy:`19`,r:`1.8`}),w.jsx(`circle`,{cx:`17`,cy:`19`,r:`1.8`})]}),pedaree:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M7 3h10v3H7zM6 9c0-2 1-3 2-3h8c1 0 2 1 2 3v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z`}),w.jsx(`path`,{d:`M6 13h12`})]}),pawonee:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M2 11h16c0 6-3 9-8 9s-8-3-8-9zM18 12l4-3`}),w.jsx(`path`,{d:`M7 7c-1-2 1-2 0-4M12 7c-1-2 1-2 0-4`})]}),titeny:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M3 3v18h18`}),w.jsx(`path`,{d:`M7 15l4-5 4 3 5-7`})]})},lt=({n:e})=>w.jsx(`svg`,{className:`ikon`,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.7`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:ct[e]}),ut=[{judul:`Siapa yang seharusnya menentukan harga panen?`,ringkas:`Petani menanggung bibit, lahan, dan pupuk. Namun saat panen, harganya sering ditaksir orang lain.`,kategori:`Cerita Petani`,tanggal:`2026-12-23`,urut:`1`,draf:!1,id:`siapa-menentukan-harga-panen`,situs:`lumbung`,menit:2,html:`<p>Menjelang panen, tengkulak datang ke kebun. Hasil bumi dilihat sebentar, ditaksir, lalu ditawar. Bagi banyak petani, tawaran itu terasa jauh di bawah jerih payahnya. Menolaknya pun tidak mudah, karena cabai dan tomat tidak bisa menunggu lama.</p>
-<h2>Biaya yang sering tidak ikut dihitung</h2>
-<p>Sebelum panen, petani sudah mengeluarkan uang untuk banyak hal:</p>
+${e.url}`}(e,a),T=[...S].length,ie=x.batas&&T>x.batas,ae=JSON.stringify([d,p,l,s,x.format]),oe=_?.kunci===ae,se=_?.format===x.format;C.useEffect(()=>(n.current.showModal(),()=>clearTimeout(i.current)),[]),C.useEffect(()=>()=>{_&&URL.revokeObjectURL(_.url)},[_]),C.useEffect(()=>{let t=++r.current,n=setTimeout(async()=>{try{let n=await ye({judul:d.trim()||e.judul,sub:p&&!e.kutipan?e.ringkas:``,kutipan:!!e.kutipan,sumber:e.judul,label:e.label,nama:e.nama,alamat:e.url.replace(/^https:\/\/|\/$/g,``).replace(/\/artikel\/.*/,``),aksen:e.slug===`chefgenie`?`#DCEACD`:e.d.aksen,foto:be[`../aset/${e.slug===`chefgenie`?`hero`:`kartu-${e.slug}`}.webp`]},re.find(e=>e.id===l),x.format,s);t===r.current&&v({url:URL.createObjectURL(n),blob:n,kunci:ae,format:x.format})}catch{t===r.current&&b(`Gambar belum bisa dibuat di peramban ini. Tautan dan caption tetap bisa dibagikan.`)}},120);return()=>clearTimeout(n)},[ae,e]);let E=e=>{b(e),clearTimeout(i.current),i.current=setTimeout(()=>b(``),6e3)},ce=async(e,t)=>E(await O(e)?t:`Belum bisa menyalin otomatis. Pilih teksnya, lalu salin sendiri.`),le=`${e.nama.toLowerCase()}-${s}-${x.format}.png`,ue=()=>{Object.assign(document.createElement(`a`),{href:_.url,download:le}).click()},de={target:`_blank`,rel:`noopener noreferrer`},fe=e=>`tombol ${e?`utama`:`kedua`}`;return w.jsx(`dialog`,{ref:n,className:`studio`,"aria-labelledby":`j-studio`,onClose:t,onClick:e=>e.target===n.current&&n.current.close(),children:w.jsxs(`div`,{className:`studio-isi`,children:[w.jsxs(`div`,{className:`studio-kepala`,children:[w.jsx(`h2`,{id:`j-studio`,children:e.kutipan?`Bagikan kutipan`:`Bagikan ${e.artikel?`artikel`:e.nama}`}),w.jsx(`button`,{type:`button`,className:`tutup-laci`,onClick:()=>n.current.close(),children:`Tutup`})]}),w.jsx(Ce,{nama:`Platform`,daftar:Se.map(e=>[e.id,e.nama]),nilai:a,ubah:o}),w.jsxs(`div`,{className:`studio-badan`,children:[w.jsxs(`div`,{className:`pratinjau`,"data-format":x.format,"aria-busy":!oe,children:[a!==`cerita`&&w.jsxs(`p`,{className:`pratinjau-akun`,children:[w.jsx(ee,{}),w.jsxs(`span`,{children:[w.jsx(`b`,{children:e.nama}),x.nama]})]}),w.jsxs(`div`,{className:`pratinjau-gambar`,style:{aspectRatio:te[x.format].join(`/`)},children:[se&&w.jsx(`img`,{src:_.url,alt:`Pratinjau gambar: ${d}`}),a===`cerita`&&w.jsx(`span`,{className:`stiker`,children:`Stiker tautan di sini`})]}),a!==`cerita`&&w.jsx(`p`,{className:`pratinjau-teks`,children:S})]}),w.jsxs(`div`,{className:`studio-atur`,children:[w.jsx(Ce,{nama:`Tata letak`,daftar:ne,nilai:s,ubah:c}),w.jsx(Ce,{nama:`Warna`,daftar:re.map(t=>[t.id,t.nama,t.bg||(e.slug===`chefgenie`?`#DCEACD`:e.d.aksen)]),nilai:l,ubah:u}),w.jsxs(`label`,{className:`isian`,children:[`Tulisan di gambar`,w.jsx(`textarea`,{rows:`3`,maxLength:`280`,value:d,onChange:e=>f(e.target.value)})]}),!e.kutipan&&w.jsxs(`label`,{className:`centang`,children:[w.jsx(`input`,{type:`checkbox`,checked:p,onChange:e=>m(e.target.checked)}),`Tampilkan ringkasan di gambar`]}),a===`cerita`?w.jsx(`p`,{className:`petunjuk`,children:`Setelah gambar masuk ke Story, tambahkan stiker Tautan dan tempel alamatnya.`}):w.jsxs(`label`,{className:`isian`,children:[`Caption`,w.jsx(`textarea`,{rows:`6`,value:S,onChange:e=>g({...h,[a]:e.target.value})}),x.batas&&w.jsxs(`small`,{className:ie?`lewat`:``,children:[T,` dari `,x.batas,` karakter`]})]}),w.jsxs(`div`,{className:`studio-aksi`,children:[x.teks&&w.jsxs(`a`,{className:fe(!0),href:ie?void 0:x.teks(S),"aria-disabled":ie||void 0,...de,children:[`Kirim ke `,x.nama]}),x.tempel&&w.jsxs(`a`,{className:fe(!0),href:x.tempel(e.url),onClick:()=>ce(S,`Caption disalin. Tempel di kotak kiriman ${x.nama}.`),...de,children:[`Buka `,x.nama]}),w.jsx(`button`,{type:`button`,className:fe(!x.teks&&!x.tempel),disabled:!oe,onClick:async function(){let t=O(a===`cerita`?e.url:S),n=a===`cerita`?`Tautan`:`Caption`;if(D){try{await navigator.share({files:[new File([_.blob],le,{type:`image/png`})]})}catch(e){e.name!==`AbortError`&&E(`Menu berbagi tidak terbuka. Coba unduh gambarnya.`);return}await t&&E(`${n} sudah disalin, tinggal ditempel.`)}else ue(),E(await t?`Gambar diunduh dan ${n.toLowerCase()} disalin.`:`Gambar diunduh.`)},children:D?`Bagikan gambar`:`Unduh gambar`}),w.jsx(`button`,{type:`button`,className:fe(),onClick:()=>a===`cerita`?ce(e.url,`Tautan disalin.`):ce(S,`Caption disalin.`),children:a===`cerita`?`Salin tautan`:`Salin caption`})]}),(x.teks||x.tempel)&&w.jsxs(`p`,{className:`petunjuk`,children:[`Tautan saja menampilkan gambar bawaan halaman. Agar gambar ini yang tampil, `,D?`pilih Bagikan gambar`:`unduh lalu lampirkan`,`.`]}),w.jsx(`p`,{className:`kabar`,role:`status`,children:y})]})]})]})})}var Te=e=>Object.keys(h).find(t=>h[t]===e)??`chefgenie`,Ee=(e,t,n)=>t?{d:e,slug:Te(e),nama:e.nama,judul:t.judul,ringkas:t.ringkas,label:t.kategori,url:`${g(e)}artikel/${t.id}/`,artikel:!0,kutipan:n}:{d:e,slug:Te(e),nama:e.nama,judul:e.judul,ringkas:e.ringkas,label:e.kategori,url:g(e)};function k({d:e,artikel:t,kelas:n=`buka-bagikan`,children:r=`Bagikan`}){let[i,a]=C.useState(null);return w.jsxs(w.Fragment,{children:[w.jsxs(`button`,{className:n,type:`button`,onClick:()=>a(Ee(e,t)),children:[w.jsxs(`svg`,{className:`ikon`,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.7`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:[w.jsx(`circle`,{cx:`18`,cy:`5`,r:`2.6`}),w.jsx(`circle`,{cx:`6`,cy:`12`,r:`2.6`}),w.jsx(`circle`,{cx:`18`,cy:`19`,r:`2.6`}),w.jsx(`path`,{d:`M8.3 10.7l7.4-4.4M8.3 13.3l7.4 4.4`})]}),w.jsx(`span`,{children:r})]}),i&&w.jsx(we,{it:i,tutup:()=>a(null)})]})}var A=new URL(`bakul-DlBhn8rw.webp`,import.meta.url).href,et=()=>w.jsx(`svg`,{className:`panah`,viewBox:`0 0 20 12`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.8`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:w.jsx(`path`,{d:`M1 6h17M13 1l5 5-5 5`})}),tt=({jenis:e=`utama`,panah:t=!0,children:n,...r})=>w.jsxs(`a`,{className:`tombol ${e}`,...r,children:[n,t&&w.jsx(et,{})]}),nt=({children:e,...t})=>w.jsxs(`a`,{className:`tautan`,...t,children:[e,w.jsx(et,{})]}),rt=({children:e,ikon:t=`hemat`})=>w.jsxs(`p`,{className:`lencana`,children:[w.jsx(lt,{n:t}),e]}),it=({judul:e,label:t,children:n,id:r})=>w.jsxs(`div`,{className:`kepala-bagian`,children:[t&&w.jsx(`p`,{className:`label`,children:t}),w.jsx(`h2`,{id:r,children:e}),n&&w.jsx(`p`,{className:`pembuka-teks`,children:n})]});function at({d:e,menu:t,ajakan:n,artikel:r}){let{nama:i}=e,a=C.useRef(null),o=C.useRef(null),[s,c]=C.useState(!1);C.useEffect(()=>{let e=matchMedia(`(min-width: 941px)`),t=()=>e.matches&&a.current?.close(),n=()=>c(scrollY>12),r=e=>{(e.key===`Escape`||e.type===`click`&&!o.current?.contains(e.target))&&o.current?.removeAttribute(`open`)};return n(),e.addEventListener(`change`,t),addEventListener(`scroll`,n,{passive:!0}),addEventListener(`click`,r),addEventListener(`keydown`,r),()=>{e.removeEventListener(`change`,t),removeEventListener(`scroll`,n),removeEventListener(`click`,r),removeEventListener(`keydown`,r)}},[]);let l=()=>a.current.close(),u=Object.entries(h).map(([e,t])=>w.jsxs(`a`,{href:g(t),"aria-current":t.nama===i?`page`:void 0,children:[w.jsx(lt,{n:e}),t.nama]},e));return w.jsxs(`header`,{className:`navbar${s?` turun`:``}${i===`ChefGenie`?``:` padat`}`,children:[w.jsxs(`div`,{className:`wadah`,children:[w.jsxs(`a`,{className:`merek`,href:`#awal`,children:[w.jsx(ee,{}),i===`ChefGenie`?i:w.jsxs(`span`,{children:[i,w.jsx(`small`,{children:`oleh ChefGenie`})]})]}),w.jsxs(`nav`,{"aria-label":`Navigasi utama`,children:[w.jsx(`a`,{href:`#awal`,className:r?void 0:`kini`,children:`Beranda`}),w.jsxs(`details`,{ref:o,children:[w.jsx(`summary`,{children:`Layanan`}),w.jsx(`div`,{className:`menu-layanan`,children:u})]}),t.map(([e,t])=>w.jsx(`a`,{href:e,children:t},e))]}),w.jsx(k,{d:e,artikel:r}),w.jsx(tt,{href:n[0],children:n[1]}),w.jsx(`button`,{className:`buka-laci`,type:`button`,onClick:()=>a.current.showModal(),children:`Menu`})]}),w.jsx(`dialog`,{ref:a,className:`laci`,"aria-label":`Menu`,onClick:e=>e.target===a.current&&l(),children:w.jsxs(`div`,{children:[w.jsx(`button`,{type:`button`,className:`tutup-laci`,onClick:l,children:`Tutup`}),w.jsxs(`nav`,{"aria-label":`Navigasi seluler`,children:[t.map(([e,t])=>w.jsx(`a`,{href:e,onClick:l,children:t},e)),w.jsx(`div`,{className:`laci-layanan`,children:u})]}),w.jsx(tt,{href:n[0],onClick:l,children:n[1]})]})})]})}var ot=({judul:e,teks:t,d:n})=>w.jsx(`section`,{className:`ajakan`,id:`ajakan`,"aria-labelledby":`j-ajakan`,children:w.jsx(`div`,{className:`wadah`,children:w.jsxs(`div`,{className:`spanduk`,children:[w.jsx(`img`,{src:A,alt:``,width:`786`,height:`468`,loading:`lazy`}),w.jsxs(`div`,{children:[w.jsx(`h2`,{id:`j-ajakan`,children:e}),w.jsx(`p`,{children:t}),w.jsx(`p`,{className:`kecil`,children:`Kiriman lewat GitHub bersifat publik dan memerlukan akun.`})]}),w.jsx(tt,{jenis:`emas`,href:v(n),children:`Ikut Membangun`})]})})}),st=({d:e})=>w.jsxs(`footer`,{children:[w.jsxs(`div`,{className:`wadah footer-isi`,children:[w.jsxs(`a`,{className:`merek`,href:e===b?`#awal`:g(b),children:[w.jsx(ee,{}),`ChefGenie`]}),w.jsxs(`nav`,{"aria-label":`Tautan bawah`,children:[e!==b&&w.jsx(`a`,{href:g(b),children:`Beranda ChefGenie`}),w.jsxs(`a`,{href:_(e),children:[`Dokumen `,e.nama]}),w.jsx(`a`,{href:`https://github.com/Coding-Skuy`,children:`Coding Skuy di GitHub`})]})]}),w.jsx(`div`,{className:`wadah`,children:w.jsx(`p`,{className:`kaki`,children:`© 2026 ChefGenie. Semua layanan masih dalam tahap persiapan.`})})]}),ct={hemat:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M12 21C5 17 5 9 12 3c7 6 7 14 0 18Z`}),w.jsx(`path`,{d:`M12 21V10M12 15l3-3`})]}),jabat:w.jsx(w.Fragment,{children:w.jsx(`path`,{d:`M2 7l4-2 5 2 3-1.5 4 1L22 6M2 15l3 1 4 4c1 1 2.5 0 2.5-1 1 1 2.7.5 2.7-1 1.5.6 2.6-.4 2.4-1.7 1.4.2 2.200-1.3 1.4-2.3L13 9.5l-3 2.3c-1.4 1-3-.6-2-2L11 7M22 15l-3.5 1`})}),daur:w.jsx(w.Fragment,{children:w.jsx(`path`,{d:`M8 7l3-4.5h2L16 7M14 7.5l2.5-.2L17 5M18.5 10.5l3 5-1 2.5h-6M16.5 16l-2 2 2 2M10 18H3.5l-1-2.5 3-5M3.3 11.5l2.4-1 1 2.5`})}),perisai:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M12 2.5l8 3v6c0 5-3.3 8.3-8 10-4.7-1.7-8-5-8-10v-6z`}),w.jsx(`path`,{d:`M8.5 12l2.5 2.5 4.5-5`})]}),harga:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M3 12V4h8l10 10-8 8z`}),w.jsx(`circle`,{cx:`7.5`,cy:`8.5`,r:`1.5`}),w.jsx(`path`,{d:`M11 14l3-3`})]}),lumbung:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M3 10h18l-2 10H5z`}),w.jsx(`path`,{d:`M8 10C6 5 9 3 12 3c0 4 0 5-1 7M13 10c0-4 2-6 6-5 0 3-2 5-4 5M4 15h16`})]}),pasaree:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M4 11v9h16v-9`}),w.jsx(`path`,{d:`M4 4h16l2 5a3.3 3.3 0 0 1-6.7 0 3.3 3.3 0 0 1-6.6 0A3.3 3.3 0 0 1 2 9z`})]}),titipo:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M2 5h3l2 10h12l2-7H6`}),w.jsx(`circle`,{cx:`9`,cy:`19`,r:`1.8`}),w.jsx(`circle`,{cx:`17`,cy:`19`,r:`1.8`})]}),pedaree:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M7 3h10v3H7zM6 9c0-2 1-3 2-3h8c1 0 2 1 2 3v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z`}),w.jsx(`path`,{d:`M6 13h12`})]}),pawonee:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M2 11h16c0 6-3 9-8 9s-8-3-8-9zM18 12l4-3`}),w.jsx(`path`,{d:`M7 7c-1-2 1-2 0-4M12 7c-1-2 1-2 0-4`})]}),titeny:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M3 3v18h18`}),w.jsx(`path`,{d:`M7 15l4-5 4 3 5-7`})]})},lt=({n:e})=>w.jsx(`svg`,{className:`ikon`,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.7`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:ct[e]}),ut=[{judul:`Siapa yang seharusnya menentukan harga panen?`,ringkas:`Petani menanggung bibit, lahan, dan pupuk. Namun saat panen, harganya sering ditaksir orang lain.`,kategori:`Cerita Petani`,tanggal:`2026-12-23`,urut:`1`,draf:!1,id:`siapa-menentukan-harga-panen`,situs:`lumbung`,menit:5,html:`<p>Menjelang panen, tengkulak datang ke kebun. Hasil bumi dilihat sebentar, ditaksir, lalu ditawar. Bagi banyak petani, tawaran itu terasa jauh di bawah jerih payahnya. Menolaknya pun tidak mudah, karena cabai dan tomat tidak bisa menunggu lama.</p>
+<p>Di titik itu, semua pekerjaan berbulan-bulan diringkas menjadi satu angka. Anehnya, orang yang paling tahu berapa biayanya justru sering menjadi orang terakhir yang berbicara soal harga.</p>
+<h2>Biaya yang sudah keluar sebelum ada pembeli</h2>
+<p>Saat tawaran datang, petani sudah lebih dulu mengeluarkan uang untuk banyak hal:</p>
 <ul>
 <li>bibit yang baik,</li>
 <li>pengolahan dan peremajaan lahan,</li>
 <li>pupuk dan kompos,</li>
 <li>tenaga saat menanam, merawat, dan memanen.</li>
 </ul>
-<p>Hasil panen harus menutup semua itu, sekaligus menjadi modal musim berikutnya. Kalau harga jual hanya cukup untuk hari ini, musim depan dimulai dengan utang.</p>
+<p>Hasil panen harus menutup semua itu, sekaligus menjadi modal musim berikutnya. Kalau harga jual hanya cukup untuk kebutuhan hari ini, musim depan dimulai dengan utang. Yang pertama dikurangi biasanya kompos dan perawatan tanah, karena akibatnya tidak langsung kelihatan. Beberapa musim kemudian, hasil kebun ikut turun.</p>
+<p>Karena itu, harga panen menyangkut lebih dari untung hari ini. Harga menentukan apakah lahan yang sama masih sanggup ditanami dengan baik tahun depan.</p>
 <blockquote>
-<p>Harga panen seharusnya dimulai dari biaya petani, bukan dari taksiran pembeli.</p>
+<p>Harga panen seharusnya dimulai dari biaya petani, baru kemudian bertemu dengan kemampuan pasar.</p>
 </blockquote>
-<h2>Mengapa tengkulak tetap dipilih</h2>
-<p>Tengkulak bertahan bukan tanpa alasan. Biasanya mereka datang langsung ke kebun, membayar tunai, dan mau memborong. Ada juga yang meminjamkan modal. Jalan keluar bagi petani harus menjawab kebutuhan itu juga, bukan hanya menjanjikan harga yang lebih baik.</p>
+<h2>Mengapa taksiran pembeli sering menang</h2>
+<p>Tengkulak bertahan karena mengerjakan hal yang memang dibutuhkan. Biasanya mereka datang langsung ke kebun, membayar tunai, dan mau memborong. Ada juga yang meminjamkan modal. Mereka pun menanggung risiko: barang bisa rusak di jalan, dan harga di pasar bisa turun sebelum barangnya laku.</p>
+<p>Masalahnya ada pada informasi yang tidak seimbang. Pembeli baru saja dari pasar dan tahu harga pagi itu. Petani mungkin hanya tahu harga dari tetangga, atau dari penjualan minggu lalu. Pembeli juga bisa pindah ke kebun lain, sedangkan cabai yang sudah merah harus segera dipetik.</p>
+<p>Jadi, meminta petani &quot;lebih berani menawar&quot; saja belum cukup. Keberanian perlu ditemani catatan biaya, kabar harga, dan pilihan pembeli lain.</p>
+<h2>Tiga angka yang perlu dipegang petani</h2>
+<p><strong>Harga impas.</strong> Ini biaya per kilogram, yaitu seluruh biaya dibagi berat yang benar-benar laku. Menjual di bawah angka ini berarti rugi.</p>
+<p><strong>Harga yang diharapkan.</strong> Ini harga impas ditambah penghasilan dan simpanan modal musim depan. Angka ini milik Anda sendiri, karena kebutuhan setiap keluarga berbeda.</p>
+<p><strong>Harga pasar.</strong> Ini harga yang sedang dibayar orang. Bandingkan mutu yang sama dan tempat jual yang sama. Harga eceran di kota tidak bisa langsung dibandingkan dengan harga di kebun, karena ada ongkos angkut, susut, dan upah penjual di antaranya.</p>
+<p>Kalau harga pasar lebih tinggi daripada harga yang diharapkan, keputusannya lebih mudah. Yang sulit adalah ketika harga pasar berada di antara impas dan harapan, atau malah di bawah keduanya.</p>
+<h2>Harga lebih tinggi, belum tentu uang lebih banyak</h2>
+<p>Menentukan harga sendiri tetap membawa risiko. Mari lihat dengan angka contoh. Seorang petani punya 500 kilogram cabai. Seluruh biayanya Rp10.000.000, jadi harga impasnya Rp20.000 per kilogram kalau semua laku. Harga pasar sedang Rp26.000.</p>
+<p>Perkiraan jumlah yang laku di bawah ini juga rekaan, supaya perbedaannya terlihat:</p>
+<table>
+<thead>
+<tr>
+<th>Harga per kg</th>
+<th>Terjual</th>
+<th>Hasil setelah biaya</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Rp22.000</td>
+<td>500 kg</td>
+<td>untung Rp1.000.000</td>
+</tr>
+<tr>
+<td>Rp26.000</td>
+<td>450 kg</td>
+<td>untung Rp1.700.000</td>
+</tr>
+<tr>
+<td>Rp32.000</td>
+<td>250 kg</td>
+<td>rugi Rp2.000.000</td>
+</tr>
+</tbody></table>
+<p>Harga Rp32.000 terlihat paling menguntungkan di atas kertas. Namun, separuh panen tidak laku dan biaya tanamnya telanjur keluar. Harga Rp22.000 paling cepat habis, tetapi ada uang yang tidak terambil. Pilihan tengah menang dalam contoh ini. Di kebun yang sebenarnya, jawabannya bisa berbeda.</p>
+<p>Petani yang sedang butuh uang sekolah anak besok pagi boleh saja memilih harga yang lebih rendah. Itu keputusan yang masuk akal, selama diambil dengan sadar dan ia tahu berapa yang dilepaskan.</p>
+<h2>Saat rasa ikut menentukan harga</h2>
+<p>Harga yang lahir dari lelah atau kesal sangat bisa dimengerti. &quot;Pokoknya jangan di bawah harga tahun lalu&quot; adalah kalimat yang wajar. Hanya saja, pembeli hari ini tidak ikut merasakan harga tahun lalu.</p>
+<p>Sebelum menyebut angka, coba jawab beberapa pertanyaan ini:</p>
+<ol>
+<li>Berapa harga impas saya untuk panen ini?</li>
+<li>Dari mana saya tahu harga pasar, dan kapan kabar itu didapat?</li>
+<li>Kalau tidak laku hari ini, berapa hari barangnya masih bagus?</li>
+<li>Berapa yang harus terjual supaya kebutuhan mendesak tertutup?</li>
+<li>Kalau ditolak, siapa pembeli berikutnya yang bisa dihubungi?</li>
+</ol>
+<p>Pertanyaan ketiga sering menjadi penentu. Bawang merah yang sudah kering memberi waktu lebih panjang untuk berpikir. Kangkung hampir tidak memberi waktu sama sekali.</p>
+<p>Anda juga tidak harus menjual semuanya di satu harga. Sebagian bisa dilepas cepat untuk menutup kebutuhan, sebagian lagi ditawarkan lebih tinggi kepada pembeli yang mencari mutu terbaik.</p>
 <h2>Petani memutuskan, data mendampingi</h2>
-<p>Menentukan harga sendiri tidak berarti memasang harga setinggi mungkin. Kalau terlalu tinggi, panen bisa tidak laku. Kalau terlalu rendah, biayanya tidak kembali.</p>
-<p>Karena itu, kami sedang merancang cara kerja seperti ini:</p>
+<p>Di ChefGenie, kami sedang merancang cara kerja seperti ini:</p>
 <ol>
 <li>Petani mencatat biaya tanam, lalu melihat biaya per kilogramnya.</li>
-<li>Titeny menampilkan harga pasar dan perkiraan beberapa hari ke depan.</li>
+<li>Titeny menampilkan harga pasar dan perkiraan sampai tujuh hari ke depan.</li>
 <li>Titeny menjelaskan risikonya bila harga dipasang rendah, sedang, atau tinggi.</li>
 <li>Petani memilih harganya sendiri.</li>
 <li>Lumbung mencarikan pembeli di harga itu.</li>
 </ol>
-<p>Contoh perhitungannya, dengan angka rekaan: biaya tanam Rp20.000 per kilogram dan harga pasar Rp26.000. Harga di bawah Rp20.000 berarti rugi. Harga Rp35.000 berisiko tidak laku. Di antara keduanya, petani punya ruang untuk memilih dengan sadar.</p>
-<h2>Masih kami rancang</h2>
-<p>Lumbung belum dibuka untuk umum, dan cara kerja di atas masih bisa berubah. Salah satu pertanyaan yang belum terjawab: siapa yang menanggung selisihnya ketika harga pasar jatuh di bawah biaya tanam?</p>
-<p>Kalau Anda petani, atau pernah mendampingi petani, kami ingin mendengar pengalaman Anda.</p>
+<p>Titeny adalah layanan data kami. Tugasnya memaparkan dan memberi saran. Perkiraannya bisa meleset, jadi tingkat ketepatannya juga dirancang untuk ditampilkan. Lumbung sendiri menyiapkan papan harga mingguan yang bisa dilihat semua pihak sebagai acuan. Pendapatan Lumbung direncanakan dari biaya angkut yang ditagih ke pembeli, dan tidak diambil dari selisih harga.</p>
+<h2>Yang belum kami putuskan</h2>
+<p>Ada pertanyaan besar yang belum terjawab: siapa yang menanggung selisihnya ketika harga pasar jatuh di bawah biaya tanam?</p>
+<p>Pakai contoh tadi. Harga impas Rp20.000, lalu harga pasar jatuh ke Rp15.000. Untuk 500 kilogram, ada kekurangan Rp2.500.000. Kalau petani yang menanggung, musim depannya terancam. Kalau pembeli yang diminta membayar lebih, ia bisa pindah. Kalau penyalur yang menutup, usahanya bisa ikut goyah. Dana cadangan bersama mungkin membantu, tetapi harus jelas siapa yang mengisinya dan kapan boleh dipakai.</p>
+<p>Kami belum memilih salah satunya. Cara mempertemukan harga pilihan petani dengan papan harga mingguan juga masih kami rancang. Lumbung belum dibuka untuk umum, jadi seluruh rencana di atas masih bisa berubah.</p>
+<p>Sambil menunggu, satu hal bisa dimulai malam ini: tulis semua biaya tanam yang masih Anda ingat. Angka itu akan berguna kepada siapa pun panen Anda nanti dijual.</p>
+`},{judul:`Sulitnya mencari bibit bagus, dan cara mengujinya di rumah`,ringkas:`Benih yang gagal baru ketahuan setelah ditanam. Baca labelnya dan uji sedikit dulu sebelum disemai semua.`,kategori:`Cerita Petani`,tanggal:`2026-12-23`,urut:`2`,draf:!1,id:`mencari-bibit-berkualitas`,situs:`lumbung`,menit:5,html:`<p>Persemaian sudah disiram dua minggu, tetapi barisnya bolong-bolong. Sebagian benih tidak muncul. Sebagian lagi tumbuh kerdil. Petani lalu harus memilih: membeli benih lagi dan terlambat tanam, atau meneruskan dengan tanaman seadanya.</p>
+<p>Kerugian karena benih buruk memang lebih besar daripada harga benihnya. Lahan telanjur diolah, tenaga telanjur keluar, dan musim tidak bisa diulang.</p>
+<h2>Keluhan yang sering muncul</h2>
+<p><strong>&quot;Bungkusnya bagus, isinya mengecewakan.&quot;</strong> Gambar buah yang lebat di kemasan tidak menjelaskan umur benih atau cara penyimpanannya. Benih yang awalnya baik bisa menurun kalau lama terkena panas dan lembap.</p>
+<p><strong>&quot;Varietas yang dicari tidak ada.&quot;</strong> Saat musim tanam datang bersamaan, benih yang cocok bisa habis. Akhirnya petani membeli yang tersedia, walaupun belum pernah mencobanya.</p>
+<p><strong>&quot;Benih yang bagus mahal.&quot;</strong> Bagi petani yang modalnya terbatas, selisih harga terasa sekali. Padahal, benih murah yang banyak gagal bisa berakhir lebih mahal.</p>
+<p><strong>&quot;Kata penjualnya cocok di mana saja.&quot;</strong> Tanaman yang bagus di dataran rendah belum tentu bagus di dataran tinggi. Cocok di musim kemarau juga belum tentu kuat di musim hujan.</p>
+<h2>Apa arti benih bersertifikat?</h2>
+<p>Benih bersertifikat sudah melewati pemeriksaan menurut aturan perbenihan, lalu diberi label. Dengan begitu, asal-usul dan mutunya bisa ditelusuri.</p>
+<p>Sertifikat tidak menjamin panen pasti berhasil. Air, hama, cuaca, dan perawatan tetap berpengaruh. Benih yang mutunya baik saat diperiksa juga masih bisa rusak di gudang atau di atas dasbor mobil.</p>
+<p>Warna label menunjukkan kelas benih, dan aturannya bisa berbeda menurut jenis tanaman. Kalau ragu, foto labelnya dan tanyakan kepada penyuluh pertanian atau balai pengawasan dan sertifikasi benih di daerah Anda.</p>
+<p>Bagaimana dengan benih simpanan sendiri? Itu praktik lama dan bisa berjalan baik untuk tanaman tertentu. Yang perlu dihindari adalah mengambil benih dari buah hibrida lalu berharap hasilnya sama. Keturunan hibrida umumnya beragam, sehingga tinggi tanaman dan bentuk buahnya bisa berbeda-beda.</p>
+<h2>Membaca label sebelum membayar</h2>
+<p>Bawa kacamata kalau perlu, karena tulisannya sering kecil. Periksa bagian berikut:</p>
+<table>
+<thead>
+<tr>
+<th>Yang dibaca</th>
+<th>Artinya</th>
+<th>Tanda perlu hati-hati</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Jenis dan varietas</td>
+<td>Tanaman apa yang Anda beli</td>
+<td>Nama berbeda dengan kemasan</td>
+</tr>
+<tr>
+<td>Nomor lot</td>
+<td>Kelompok produksi benih</td>
+<td>Kosong atau tidak terbaca</td>
+</tr>
+<tr>
+<td>Daya berkecambah</td>
+<td>Persentase benih yang tumbuh normal saat diuji</td>
+<td>Tidak dicantumkan</td>
+</tr>
+<tr>
+<td>Kadar air</td>
+<td>Kandungan air dalam benih</td>
+<td>Kemasan terasa lembap</td>
+</tr>
+<tr>
+<td>Batas edar</td>
+<td>Sampai kapan benih boleh dijual</td>
+<td>Sudah lewat atau ditempel ulang</td>
+</tr>
+<tr>
+<td>Nama produsen</td>
+<td>Pihak yang bertanggung jawab</td>
+<td>Tidak ada alamatnya</td>
+</tr>
+</tbody></table>
+<p>Lihat juga kemasannya. Lubang kecil, bekas basah, atau lipatan yang pernah dibuka adalah alasan yang cukup untuk meminta kemasan lain.</p>
+<p>Simpan nota dan bungkusnya sampai panen selesai. Kalau ada masalah, nomor lot akan jauh lebih membantu daripada ingatan.</p>
+<h2>Menguji daya tumbuh dengan tisu basah</h2>
+<p>Pengujian ini murah dan cocok untuk banyak benih kecil. Lakukan jauh sebelum jadwal semai, supaya masih ada waktu untuk mengganti benih.</p>
+<ol>
+<li><strong>Ambil benih secara acak.</strong> Seratus butir memudahkan hitungan. Kalau benihnya mahal, 20 atau 25 butir bisa memberi gambaran kasar. Jangan hanya memilih yang bentuknya bagus.</li>
+<li><strong>Basahi tisu atau kain bersih.</strong> Cukup lembap, jangan sampai menetes. Benih yang terendam bisa kekurangan udara dan berjamur.</li>
+<li><strong>Susun berjarak.</strong> Sepuluh baris berisi sepuluh butir akan mudah dihitung. Tutup dengan tisu lembap lain, lalu gulung longgar.</li>
+<li><strong>Masukkan ke wadah.</strong> Tutup jangan terlalu rapat. Tulis varietas, nomor lot, dan tanggal mulainya.</li>
+<li><strong>Taruh di tempat teduh yang hangat.</strong> Hindari sinar matahari langsung. Periksa setiap hari dan tambahkan sedikit air kalau mulai kering.</li>
+<li><strong>Hitung sesuai kebiasaan tanamannya.</strong> Ada benih yang berkecambah dalam beberapa hari, sedangkan cabai umumnya lebih lama. Pakai petunjuk pada kemasan sebagai patokan.</li>
+</ol>
+<p>Yang dihitung adalah kecambah normal, dengan akar dan tunas yang jelas. Kecambah yang busuk atau patah jangan dimasukkan.</p>
+<p>Kalau benihnya berwarna mencolok karena dilapisi bahan pelindung, pakai sarung tangan dan cuci tangan sesudahnya. Jangan memakai wadah makan. Benih seperti itu juga tidak boleh dimakan atau dijadikan pakan.</p>
+<h2>Mengubah hasil uji menjadi keputusan</h2>
+<p>Rumusnya sederhana: jumlah kecambah normal dibagi jumlah benih yang diuji, lalu dikali 100. Kalau 80 dari 100 benih tumbuh, daya tumbuhnya 80 persen.</p>
+<p>Sekarang pakai angka contoh. Anda membutuhkan 900 tanaman di kebun. Anda memperkirakan 10 persen bibit rusak sebelum atau sesudah pindah tanam. Jadi, bibit yang perlu disiapkan adalah 900 dibagi 0,9, yaitu 1.000 bibit. Dengan daya tumbuh 80 persen, benih yang disemai adalah 1.000 dibagi 0,8, yaitu 1.250 butir.</p>
+<p>Hasil uji juga membantu membandingkan harga. Ini masih angka contoh:</p>
+<ul>
+<li>Benih A berharga Rp150 per butir dan tumbuh 60 persen. Biayanya Rp250 per bibit yang tumbuh.</li>
+<li>Benih B berharga Rp200 per butir dan tumbuh 90 persen. Biayanya sekitar Rp222 per bibit yang tumbuh.</li>
+</ul>
+<blockquote>
+<p>Harga benih yang sebenarnya adalah harga per bibit yang hidup.</p>
+</blockquote>
+<p>Bandingkan hasil di rumah dengan angka pada label. Selisih kecil wajar karena cara dan jumlah benihnya berbeda. Kalau bedanya jauh, ulangi satu kali. Bila tetap buruk, hubungi penjual sebelum semuanya disemai. Uji di rumah memberi petunjuk, tetapi tidak menggantikan uji laboratorium.</p>
+<p>Perlu diingat, uji ini hanya menjawab apakah benih bisa tumbuh. Kemurnian varietas dan penyakit yang terbawa benih tidak bisa dipastikan dengan tisu basah.</p>
+<h2>Kesalahan yang membuat benih bagus ikut gagal</h2>
+<ul>
+<li>Menyimpan sisa benih di dapur yang panas dan lembap. Lebih aman dalam wadah kering, rapat, dan sejuk.</li>
+<li>Menyemai terlalu dalam, terutama untuk benih yang sangat kecil.</li>
+<li>Mengganti seluruh lahan dengan varietas baru sekaligus. Coba beberapa baris dulu, lalu bandingkan dengan varietas lama.</li>
+<li>Membeli bibit jadi tanpa melihat akarnya. Pilih yang batangnya kokoh, daunnya bersih, dan akarnya tidak busuk.</li>
+<li>Tidak mencatat. Tiga musim kemudian, yang tersisa hanya kalimat &quot;dulu pernah bagus, tetapi lupa mereknya&quot;.</li>
+</ul>
+<p>Kelompok tani bisa meringankan pekerjaan ini. Satu orang menguji satu lot, lalu hasilnya dibagikan. Beberapa petani juga bisa memesan lebih awal bersama-sama.</p>
+<h2>Kaitannya dengan Lumbung</h2>
+<p>Lumbung adalah layanan hasil panen yang sedang kami siapkan. Layanan ini dirancang untuk mengumpulkan, menyortir, dan mengantar panen. Penyediaan benih belum ada dalam rencananya. Kami tetap membahas benih karena mutu yang disortir di ujung berawal dari pilihan di persemaian. Lumbung belum dibuka untuk umum.</p>
+<p>Sebelum musim tanam berikutnya, sisihkan sedikit benih, selembar tisu, dan satu wadah bekas yang bersih. Hasilnya bisa menyelamatkan pekerjaan berminggu-minggu.</p>
+`},{judul:`Cara menghitung biaya tanam sampai ketemu biaya per kilogram`,ringkas:`Catat biaya tunai, tenaga keluarga, dan susut. Dari situ terlihat harga terendah yang masih menutup biaya.`,kategori:`Edukasi`,tanggal:`2026-12-23`,urut:`3`,draf:!1,id:`menghitung-biaya-per-kilogram`,situs:`lumbung`,menit:5,html:`<p>&quot;Habis berapa musim ini?&quot; Banyak petani menjawabnya dengan menyebut pupuk dan obat tanaman. Upah istri yang ikut memetik, bensin bolak-balik ke kebun, dan sewa lahan yang dibayar tahun lalu sering tidak ikut disebut.</p>
+<p>Akibatnya, penjualan terlihat untung padahal sebagian biayanya terlupa. Mari menghitungnya sampai selesai dengan satu contoh. Anda hanya perlu buku tulis dan kalkulator di ponsel.</p>
+<p><strong>Semua angka di tulisan ini adalah angka contoh</strong> untuk kebun cabai rawit 1.000 meter persegi. Ganti dengan catatan Anda sendiri. Jangan dipakai sebagai patokan harga.</p>
+<h2>Langkah 1: kumpulkan uang yang benar-benar keluar</h2>
+<table>
+<thead>
+<tr>
+<th>Biaya</th>
+<th>Contoh jumlah</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sewa lahan satu musim</td>
+<td>Rp1.000.000</td>
+</tr>
+<tr>
+<td>Olah tanah</td>
+<td>Rp500.000</td>
+</tr>
+<tr>
+<td>Benih dan persemaian</td>
+<td>Rp600.000</td>
+</tr>
+<tr>
+<td>Pupuk dan kompos</td>
+<td>Rp1.400.000</td>
+</tr>
+<tr>
+<td>Mulsa dan ajir</td>
+<td>Rp900.000</td>
+</tr>
+<tr>
+<td>Perlindungan tanaman</td>
+<td>Rp700.000</td>
+</tr>
+<tr>
+<td>Tenaga upahan</td>
+<td>Rp1.500.000</td>
+</tr>
+<tr>
+<td>Bensin, karung, dan lain-lain</td>
+<td>Rp400.000</td>
+</tr>
+<tr>
+<td><strong>Jumlah</strong></td>
+<td><strong>Rp7.000.000</strong></td>
+</tr>
+</tbody></table>
+<p>Dua baris biasanya membingungkan.</p>
+<p><strong>Lahan sendiri.</strong> Anda memang tidak membayar sewa. Namun, lahan itu bisa disewakan kepada orang lain. Tulis perkiraan sewanya di baris terpisah, supaya Anda tahu apakah menanam memberi hasil lebih baik daripada menyewakannya.</p>
+<p><strong>Alat yang dipakai berkali-kali.</strong> Jangan membebankan semuanya ke satu musim. Kalau ajir seharga Rp1.200.000 bisa dipakai empat musim, catat Rp300.000 per musim. Cara yang sama berlaku untuk tangki semprot, terpal, dan pompa air.</p>
+<h2>Langkah 2: beri nilai pada tenaga keluarga</h2>
+<p>Tenaga sendiri terasa gratis karena tidak ada uang yang berpindah tangan. Padahal, waktu itu bisa dipakai untuk bekerja di tempat lain.</p>
+<p>Catat hari kerjanya, termasuk pekerjaan setengah hari. Dua kali setengah hari dihitung satu hari. Lalu kalikan dengan upah yang biasa berlaku di desa untuk pekerjaan serupa.</p>
+<p>Dalam contoh ini, seluruh anggota keluarga bekerja 60 hari. Dengan upah contoh Rp70.000 per hari, nilainya Rp4.200.000.</p>
+<p>Total biaya sekarang:</p>
+<ul>
+<li>biaya tunai: Rp7.000.000</li>
+<li>tenaga keluarga: Rp4.200.000</li>
+<li><strong>jumlah: Rp11.200.000</strong></li>
+</ul>
+<blockquote>
+<p>Tenaga keluarga yang tidak dicatat tetap habis dipakai.</p>
+</blockquote>
+<h2>Langkah 3: timbang yang laku, jangan hanya yang dipetik</h2>
+<p>Kebun menghasilkan 800 kilogram selama beberapa kali petik. Sebagian busuk, patah, terlalu kecil, atau menyusut sebelum dibeli. Dalam contoh ini jumlahnya 100 kilogram, sehingga yang terjual 700 kilogram.</p>
+<p>Lihat bedanya:</p>
+<ul>
+<li>Rp11.200.000 dibagi 800 kilogram = Rp14.000 per kilogram.</li>
+<li>Rp11.200.000 dibagi 700 kilogram = <strong>Rp16.000 per kilogram</strong>.</li>
+</ul>
+<p>Angka kedua yang dipakai, karena hanya cabai yang laku yang menghasilkan uang. Selisih Rp2.000 per kilogram itu adalah harga dari susut.</p>
+<p>Cabai yang dimakan sendiri atau dibagikan juga perlu dicatat. Nilainya ada, walaupun tidak menjadi uang. Tulis terpisah dari yang busuk, supaya Anda tidak salah menilai mutu panen.</p>
+<h2>Langkah 4: pakai dua batas harga</h2>
+<p>Dari contoh ini, ada dua angka yang berguna:</p>
+<ol>
+<li><strong>Batas tunai:</strong> Rp7.000.000 dibagi 700 kilogram, yaitu Rp10.000. Di bawah angka ini, uang yang keluar pun tidak kembali.</li>
+<li><strong>Batas penuh:</strong> Rp16.000. Di angka ini, tenaga keluarga ikut terbayar, tetapi belum ada tambahan simpanan.</li>
+</ol>
+<p>Misalkan cabai laku Rp15.000 per kilogram. Uang yang masuk adalah Rp10.500.000. Setelah dikurangi biaya tunai, tersisa Rp3.500.000. Kelihatannya untung.</p>
+<p>Sekarang bagi sisa itu dengan 60 hari kerja. Hasilnya sekitar Rp58.300 per hari, lebih rendah daripada upah contoh Rp70.000. Jadi, ada uang di tangan, tetapi keluarga dibayar kurang dari upah desa.</p>
+<p>Kalau ingin menyisihkan Rp1.400.000 untuk modal musim depan, tambahkan jumlah itu lalu bagi dengan 700 kilogram. Tambahannya Rp2.000 per kilogram. Harga yang diharapkan menjadi Rp18.000.</p>
+<h2>Langkah 5: hitung saat keadaan berubah</h2>
+<p>Hasil panen jarang sama persis dengan rencana. Dengan total biaya yang tetap Rp11.200.000, perubahan berat sangat terasa:</p>
+<table>
+<thead>
+<tr>
+<th>Yang laku</th>
+<th>Biaya per kg</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>500 kg</td>
+<td>Rp22.400</td>
+</tr>
+<tr>
+<td>700 kg</td>
+<td>Rp16.000</td>
+</tr>
+<tr>
+<td>875 kg</td>
+<td>Rp12.800</td>
+</tr>
+</tbody></table>
+<p>Pada kenyataannya, sebagian biaya ikut berubah. Panen lebih banyak berarti upah petik dan karung juga bertambah. Tabel ini cukup sebagai gambaran awal, lalu perbarui dengan catatan yang sebenarnya.</p>
+<p>Anda juga bisa membalik hitungannya. Kalau pembeli hanya sanggup Rp20.000 per kilogram, bagi Rp11.200.000 dengan Rp20.000. Anda perlu menjual sedikitnya 560 kilogram untuk menutup semua biaya.</p>
+<p>Hitungan terbalik ini berguna sebelum menanam. Kalau 560 kilogram terasa mustahil untuk lahan Anda, rencana tanamnya perlu ditinjau selagi uang belum keluar.</p>
+<h2>Kapan boleh menjual di bawah batas penuh?</h2>
+<p>Ada keadaan ketika menjual di bawah biaya penuh masih masuk akal. Cabai sudah matang dan besok akan rusak. Biaya tanam telanjur keluar, dan tidak akan kembali kalau panennya dibuang.</p>
+<p>Pada saat itu, bandingkan harga tawaran dengan biaya yang <strong>masih harus dikeluarkan</strong>, seperti memetik dan mengangkut. Kalau tawaran Rp9.000 dan ongkos petik serta angkut Rp3.000 per kilogram, menjual masih membawa pulang Rp6.000 per kilogram. Itu mengurangi kerugian, walaupun musimnya tetap rugi.</p>
+<p>Kalau keadaan seperti ini terjadi berulang kali, masalahnya sudah lebih besar daripada satu tawaran. Pertimbangkan lagi jenis tanaman, waktu tanam, atau jalur jualnya.</p>
+<h2>Kesalahan yang sering membuat hitungan meleset</h2>
+<ul>
+<li><strong>Menunggu panen baru mencatat.</strong> Pengeluaran kecil sudah terlupa. Tulis pada hari yang sama.</li>
+<li><strong>Mencampur uang rumah dan kebun.</strong> Pakai amplop atau halaman terpisah.</li>
+<li><strong>Membagi rata semua tanaman.</strong> Kalau satu lahan ditanami cabai dan terung, catat biaya khusus masing-masing. Biaya bersama bisa dibagi menurut luasnya.</li>
+<li><strong>Lupa ongkos menjual.</strong> Karcis pasar, ongkos bongkar, dan potongan timbangan termasuk biaya.</li>
+<li><strong>Melupakan bunga pinjaman.</strong> Pokok utang dipakai membeli sarana yang sudah tercatat, jadi jangan dihitung dua kali. Bunga atau potongannya yang perlu ditambahkan.</li>
+</ul>
+<h2>Bentuk catatan yang cukup</h2>
+<p>Satu halaman dengan lima kolom sudah memadai: tanggal, kegiatan, uang keluar, hari kerja keluarga, dan berat yang terjual. Kalau mencatat setiap malam terasa berat, foto semua nota lalu salin seminggu sekali.</p>
+<p>Di ChefGenie, kami sedang merancang agar petani bisa mencatat biaya tanam dan melihat biaya per kilogramnya, kemudian membandingkannya dengan data harga dari Titeny. Lumbung dan Titeny belum dibuka untuk umum. Buku tulis tetap bisa mengerjakan semua langkah di atas hari ini.</p>
+<p>Simpan halaman itu setelah musim berakhir. Saat tawaran berikutnya datang, Anda sudah punya angka sebelum pembeli menyebut angkanya.</p>
+`},{judul:`Tengkulak, koperasi, pasar, atau kontrak? Pilihan menjual panen`,ringkas:`Setiap jalur jual punya kelebihan dan risiko. Bandingkan uang bersih, waktu bayar, dan tenaganya.`,kategori:`Wawasan`,tanggal:`2026-12-23`,urut:`4`,draf:!1,id:`pilihan-menjual-hasil-panen`,situs:`lumbung`,menit:5,html:`<p>Tetangga menjual cabai di pasar dengan harga lebih tinggi. Anda menjual di kebun dengan harga lebih rendah. Siapa yang lebih untung? Belum tentu tetangga Anda.</p>
+<p>Harga tertinggi mudah diingat. Ongkos kendaraan, barang yang tidak laku, dan waktu yang habis di jalan lebih jarang diceritakan. Untuk memilih jalur jual, semuanya perlu dilihat bersama.</p>
+<h2>Mengapa tengkulak tetap dipilih</h2>
+<p>Orang luar sering bertanya mengapa petani tidak berhenti saja menjual ke tengkulak. Pertanyaan itu melupakan pekerjaan yang dilakukan tengkulak.</p>
+<p>Mereka datang ke kebun dan membawa kendaraan. Banyak yang membayar tunai dan mau mengambil barang campuran. Sebagian ikut mengurus pemetikan. Ketika keluarga petani butuh uang mendadak, orang yang dihubungi pun sering kali orang yang sama.</p>
+<p>Semua layanan itu ada harganya, dan harga itu masuk ke tawaran yang lebih rendah. Masalah muncul ketika petani tidak tahu berapa potongannya, atau tidak bisa memilih pembeli lain karena terikat pinjaman.</p>
+<p>Pinjaman seperti ini perlu dihitung. Misalnya, dengan angka contoh, Anda menerima modal Rp2.000.000 tanpa bunga. Syaratnya, 500 kilogram panen dijual Rp1.000 lebih murah per kilogram. Berarti ada biaya Rp500.000 untuk pinjaman itu, walaupun tidak pernah disebut bunga.</p>
+<p>Setelah tahu angkanya, Anda bisa membandingkannya dengan sumber modal lain. Bisa jadi tetap itu yang paling mungkin. Paling tidak, keputusannya terang.</p>
+<h2>Lima jalur dalam satu pandangan</h2>
+<table>
+<thead>
+<tr>
+<th>Jalur</th>
+<th>Yang memudahkan</th>
+<th>Yang perlu diwaspadai</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tengkulak</td>
+<td>Dijemput dan sering tunai</td>
+<td>Harga sulit diperiksa</td>
+</tr>
+<tr>
+<td>Kelompok tani</td>
+<td>Barang terkumpul, ongkos dibagi</td>
+<td>Perlu pencatatan yang rapi</td>
+</tr>
+<tr>
+<td>Koperasi</td>
+<td>Anggota ikut menentukan aturan</td>
+<td>Bergantung pada pengurusnya</td>
+</tr>
+<tr>
+<td>Pasar</td>
+<td>Harga dilihat langsung</td>
+<td>Ongkos dan sisa ditanggung sendiri</td>
+</tr>
+<tr>
+<td>Kontrak</td>
+<td>Pembeli dan syarat jelas di awal</td>
+<td>Terikat mutu, jumlah, dan jadwal</td>
+</tr>
+</tbody></table>
+<p>Tabel ini hanya gambaran umum. Tengkulak yang jujur bisa lebih baik daripada koperasi yang pembukuannya kacau, begitu pula sebaliknya. Kenali orangnya, lalu baca syaratnya.</p>
+<h2>Kelompok tani: kecil-kecil dikumpulkan</h2>
+<p>Pembeli besar biasanya enggan menjemput 40 kilogram dari satu kebun. Kalau sepuluh petani mengumpulkan masing-masing 40 kilogram, sudah ada 400 kilogram untuk satu perjalanan.</p>
+<p>Kelemahannya ada pada mutu yang berbeda. Kalau cabai yang bagus dan yang busuk masuk ke karung yang sama, petani yang merawat dengan baik akan kecewa. Sepakati hal ini sebelum panen:</p>
+<ul>
+<li>cara menyortir dan siapa yang memeriksanya,</li>
+<li>timbangan yang dipakai,</li>
+<li>pembagian ongkos,</li>
+<li>waktu pembayaran kepada anggota,</li>
+<li>apa yang terjadi bila sebagian barang ditolak pembeli.</li>
+</ul>
+<p>Tulis berat dan mutu setiap anggota sebelum barang dicampur. Kepercayaan antartetangga lebih mudah dijaga bila catatannya terbuka.</p>
+<h2>Koperasi: ada suara, ada tanggung jawab</h2>
+<p>Koperasi bisa menjual bersama, membeli sarana tani bersama, atau menyediakan simpan pinjam. Anggota berhak ikut rapat dan bertanya tentang keuangan.</p>
+<p>Sebelum bergabung, mintalah melihat laporan terakhir. Tanyakan berapa lama petani menunggu pembayaran, berapa potongannya, dan siapa yang menanggung barang rusak. Pengurus yang baik tidak keberatan menjawabnya.</p>
+<p>Pembayaran koperasi bisa lebih lambat daripada pembeli tunai. Kalau Anda butuh uang pada hari panen, tanyakan apakah sebagian bisa dibayar di muka.</p>
+<h2>Pasar: harga lebih tinggi, pekerjaan lebih banyak</h2>
+<p>Mari bandingkan 100 kilogram cabai dengan angka contoh.</p>
+<p><strong>Dijual di kebun.</strong> Harganya Rp17.000 per kilogram dan semua terjual. Uang yang diterima Rp1.700.000.</p>
+<p><strong>Dibawa sendiri ke pasar.</strong> Harganya Rp20.000. Lima kilogram rusak atau tidak laku, sehingga yang terjual 95 kilogram, atau Rp1.900.000. Ongkos kendaraan dan karcis Rp150.000. Setengah hari kerja dinilai Rp35.000. Sisanya Rp1.715.000.</p>
+<p>Selisih harga Rp3.000 per kilogram ternyata hanya menambah Rp15.000 untuk seluruh panen. Kalau ada sedikit saja masalah di jalan, menjual di kebun lebih baik.</p>
+<p><strong>Berangkat bertiga.</strong> Tiga petani menyewa kendaraan lebih besar seharga Rp240.000, termasuk karcis. Masing-masing membayar Rp80.000. Dengan hitungan lain yang sama, setiap orang membawa pulang Rp1.785.000. Jalur pasar mulai terasa hasilnya karena perjalanannya dibagi.</p>
+<blockquote>
+<p>Bandingkan uang yang sampai di rumah, karena harga di timbangan baru setengah cerita.</p>
+</blockquote>
+<p>Sebelum membawa banyak barang, datanglah dulu tanpa muatan. Lihat jam ramainya, tanyakan mutu yang dicari, dan cari tahu siapa yang mengatur tempat berjualan.</p>
+<h2>Kontrak: tenang di awal, mengikat di akhir</h2>
+<p>Dalam perjanjian jual beli, petani dan pembeli menyepakati barang sebelum panen. Ada pembeli yang juga memberi benih atau pendampingan. Rencana tanam lebih mudah disusun karena sudah ada tujuan.</p>
+<p>Risikonya muncul saat keadaan berubah. Kalau harga pasar naik jauh, petani tergoda menjual ke tempat lain. Kalau harga turun, pembeli mungkin menolak barang dengan alasan mutu. Panen juga bisa gagal karena cuaca.</p>
+<p>Minta jawaban tertulis untuk pertanyaan berikut:</p>
+<ol>
+<li>Apakah harganya tetap, atau mengikuti pasar? Pasar mana yang dipakai?</li>
+<li>Mutu diperiksa di mana, dan apakah petani boleh melihatnya?</li>
+<li>Kapan uang dibayar, dan apa akibatnya kalau terlambat?</li>
+<li>Bagaimana kalau panen gagal karena banjir atau kekeringan?</li>
+<li>Barang yang ditolak menjadi milik siapa, dan siapa yang membayar ongkos pulangnya?</li>
+</ol>
+<p>Jangan menandatangani kertas yang belum dipahami. Bawa pulang, baca bersama keluarga, dan mintalah penyuluh atau orang yang paham perjanjian ikut melihatnya.</p>
+<h2>Tidak harus pindah sekaligus</h2>
+<p>Memutus hubungan dengan pembeli lama dalam satu hari bisa berbahaya, terutama bila masih ada utang. Selesaikan kewajiban yang sudah disepakati. Setelah itu, coba jalur baru dengan sebagian kecil panen.</p>
+<p>Misalnya, 80 persen tetap dijual seperti biasa dan 20 persen dibawa kelompok tani ke pembeli lain. Lakukan beberapa kali petik, lalu bandingkan uang bersih, lama pembayaran, dan barang yang tersisa. Kalau hasilnya lebih baik, porsinya bisa ditambah.</p>
+<p>Barang yang berbeda juga boleh lewat jalur berbeda. Mutu terbaik untuk dapur yang meminta ukuran seragam. Ukuran campur untuk pasar. Punya dua pembeli membuat Anda tidak terlalu bergantung pada satu tawaran.</p>
+<h2>Tempat Lumbung di antara pilihan itu</h2>
+<p>Lumbung sedang kami siapkan sebagai satu pilihan tambahan. Layanan ini dirancang untuk mengumpulkan panen beberapa petani, menyortirnya, lalu mengantarnya dalam perjalanan terjadwal. Acuannya papan harga mingguan yang terbuka. Rencananya, petani dibayar pada hari berikutnya, dan biaya angkut ditagih kepada pembeli.</p>
+<p>Artinya, Lumbung pun punya kekurangan dibanding pembeli yang membayar di tempat. Karena layanannya belum dibuka, kami juga belum bisa menunjukkan hasil. Nilailah nanti dengan pertanyaan yang sama seperti jalur lain.</p>
+<p>Untuk panen terdekat, cukup buat dua kolom di kertas: tawaran yang biasa Anda terima dan satu pilihan lain. Isi sampai baris uang bersihnya, baru putuskan.</p>
+`},{judul:`Menjaga cabai, tomat, dan bawang merah tetap bagus setelah panen`,ringkas:`Mutu tidak bisa ditambah setelah dipetik, tetapi bisa dijaga. Mulai dari waktu panen, teduh, dan sortir.`,kategori:`Edukasi`,tanggal:`2026-12-23`,urut:`5`,draf:!1,id:`menjaga-mutu-setelah-panen`,situs:`lumbung`,menit:5,html:`<p>Karung cabai sudah penuh pukul sembilan pagi. Mobil baru datang pukul dua siang. Selama lima jam itu, karungnya berada di pinggir kebun tanpa atap. Saat dibuka di pasar, bagian tengahnya hangat dan mulai lembek.</p>
+<p>Tidak ada hama yang menyerang dan tidak ada yang salah dengan pupuknya. Mutunya hilang di antara kebun dan kendaraan.</p>
+<p>Cabai, tomat, dan bawang merah tetap bernapas setelah dipanen. Panas mempercepatnya, luka membuka jalan bagi kuman pembusuk, dan air yang terperangkap mengundang jamur. Sebagian besar langkah di bawah ini bertujuan menghindari ketiganya.</p>
+<h2>Sebelum memetik</h2>
+<p>Periksa dulu catatan penyemprotan. Label obat tanaman mencantumkan jarak waktu antara semprotan terakhir dan panen. Ikuti jarak itu, walaupun harga sedang bagus. Kalau labelnya hilang atau Anda ragu, tunda panen dan tanyakan kepada penyuluh.</p>
+<p>Siapkan juga wadah bersih, tempat teduh, dan jadwal kendaraan. Memetik sebelum pengangkut pasti datang hanya memindahkan waktu tunggu dari tanaman ke karung.</p>
+<h2>Cabai: jangan dipetik saat basah</h2>
+<p>Pagi hari umumnya waktu yang baik karena buah belum panas. Tunggu sampai embunnya kering. Kalau baru hujan, beri waktu supaya permukaan buah tidak basah.</p>
+<p>Petik bersama tangkainya. Tangkai yang tercabut meninggalkan luka di pangkal buah. Pegang tangkainya dengan hati-hati, supaya cabang tanaman tidak ikut patah.</p>
+<p>Tingkat merahnya mengikuti kebutuhan pembeli. Untuk perjalanan jauh, sebagian pembeli mau menerima cabai yang belum merah penuh. Untuk dijual hari itu juga, warna matang lebih dicari. Tanyakan sebelum memetik.</p>
+<p>Setelah dipetik, hamparkan tipis di tempat teduh yang berangin sampai panas kebunnya hilang. Jangan langsung mengisi karung sampai padat. Cabai di bagian tengah karung sulit melepas panas dan ikut tertekan.</p>
+<h2>Tomat: tentukan dulu ke mana dikirim</h2>
+<p>Tomat masih bisa melanjutkan pematangan setelah dipetik, asalkan sudah cukup tua. Karena itu, warna panennya bisa disesuaikan:</p>
+<ul>
+<li><strong>Pengiriman jauh:</strong> petik saat mulai berubah warna dan masih keras.</li>
+<li><strong>Pasar terdekat:</strong> petik saat sebagian besar sudah merah.</li>
+<li><strong>Dimasak hari itu:</strong> boleh merah penuh, tetapi kulitnya mudah rusak.</li>
+</ul>
+<p>Tomat yang dipetik terlalu muda bisa berwarna tidak rata dan kurang enak. Jadi, jangan memetik semua buah hijau hanya untuk mengejar kendaraan.</p>
+<p>Musuh utama tomat adalah benturan dan tumpukan. Letakkan, jangan dilempar. Wadah yang dangkal dan keras lebih melindungi daripada karung. Kalau memakai peti kayu, lapisi bagian yang kasar dan pastikan tidak ada paku menonjol. Tangkai yang panjang dapat menusuk buah di sebelahnya, jadi rapikan bila perlu.</p>
+<p>Tomat yang belum matang sebaiknya tidak langsung disimpan di kulkas. Suhu yang terlalu dingin bisa mengganggu pematangannya. Ruang yang teduh dan berangin lebih cocok sambil menunggu warnanya berubah.</p>
+<h2>Bawang merah: kering di luar, padat di dalam</h2>
+<p>Bawang merah yang cukup tua umumnya ditandai daun yang mulai menguning dan rebah, leher batang yang melemas, serta umbi yang padat. Cabut saat tanah tidak becek. Bersihkan tanahnya dengan lembut, tanpa membenturkan umbi.</p>
+<p>Bawang punya satu tahap yang tidak ada pada cabai dan tomat: pengeringan. Tujuannya membuat daun, leher, dan kulit luarnya kering, sementara isi umbinya tetap segar.</p>
+<ol>
+<li>Ikat atau hamparkan bawang di tempat yang kering dan berangin.</li>
+<li>Kalau dijemur, usahakan daunnya melindungi umbi dari terik langsung.</li>
+<li>Balik secara berkala supaya keringnya rata.</li>
+<li>Tutup atau pindahkan sebelum hujan dan embun malam.</li>
+<li>Periksa leher umbinya. Kalau masih basah saat ditekan, pengeringan belum selesai.</li>
+</ol>
+<p>Lama pengeringan bergantung pada cuaca dan ketebalan hamparan. Pakai tanda pada umbi sebagai patokan, dan jangan hanya menghitung hari. Setelah kering, gantung atau simpan di rak yang bisa dilewati udara. Bawang yang ditumpuk di lantai lembap mudah bertunas atau berjamur.</p>
+<h2>Menyortir: berhenti menularkan busuk</h2>
+<p>Lakukan sortir di tempat teduh, sebelum pengemasan. Gunakan tiga wadah: bagus, segera jual, dan buang. Wadah kedua untuk barang yang bentuk atau ukurannya kurang seragam, tetapi masih sehat.</p>
+<p>Barang yang berjamur, berlendir, atau busuk jangan dijual sebagai bahan makanan dan jangan dicampur untuk menambah berat. Jauhkan dari barang sehat.</p>
+<p>Apakah sortir selalu menguntungkan? Hitung dulu. Ini angka contoh untuk 100 kilogram cabai:</p>
+<table>
+<thead>
+<tr>
+<th>Cara jual</th>
+<th>Hitungan</th>
+<th>Uang masuk</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Campur</td>
+<td>100 kg × Rp15.000</td>
+<td>Rp1.500.000</td>
+</tr>
+<tr>
+<td>Mutu bagus</td>
+<td>70 kg × Rp18.000</td>
+<td>Rp1.260.000</td>
+</tr>
+<tr>
+<td>Segera jual</td>
+<td>25 kg × Rp12.000</td>
+<td>Rp300.000</td>
+</tr>
+</tbody></table>
+<p>Dengan sortir, uang masuknya Rp1.560.000 dan 5 kilogram dibuang. Kalau upah sortir Rp50.000, tambahannya tinggal Rp10.000. Hasilnya tipis karena selisih harga antarmutu dalam contoh ini kecil.</p>
+<p>Sortir lebih berarti ketika pembeli memang membayar mutu, atau ketika barang harus menempuh perjalanan jauh. Dalam perjalanan, satu buah busuk bisa mengotori banyak buah lain. Bicarakan ukuran, warna, dan batas cacat sebelum mulai memilah, supaya pekerjaan Anda sesuai dengan yang dibayar.</p>
+<h2>Kemasan yang membantu udara bergerak</h2>
+<p>Pilih wadah yang bersih, kuat, berlubang, dan tidak terlalu dalam. Jangan memakai karung bekas pupuk atau bahan kimia. Isi secukupnya, sehingga saat ditumpuk, yang menahan beban adalah wadahnya.</p>
+<p>Plastik rapat tanpa lubang bisa menahan uap air. Butiran air yang muncul di dalamnya adalah tanda barang terlalu lembap. Tambahkan jalur udara dan periksa isinya.</p>
+<p>Tempelkan kertas kecil berisi tanggal panen, jenis, mutu, dan berat. Barang yang dipanen lebih dulu bisa segera dikenali. Kalau ada keluhan, Anda juga tahu dari petikan mana asalnya.</p>
+<blockquote>
+<p>Peti yang baik tidak membuat buah buruk menjadi bagus, tetapi mencegah buah bagus menjadi buruk.</p>
+</blockquote>
+<h2>Tempat simpan sederhana</h2>
+<p>Ruang simpan tidak harus mahal. Yang dicari adalah teduh, bersih, berangin, dan bebas dari tikus. Beri alas supaya wadah tidak menyentuh lantai, serta jarak dari dinding. Jangan menyimpannya bersama pupuk, bensin, atau obat tanaman.</p>
+<p>Cabai dan tomat butuh jadwal jual yang cepat. Bawang kering bisa menunggu lebih lama, tetapi tetap harus diperiksa. Keluarkan umbi yang lunak begitu ditemukan.</p>
+<p>Coba ukur susut Anda sendiri. Timbang satu wadah saat selesai panen, lalu timbang lagi saat dijual. Kalau 20 kilogram menjadi 18 kilogram, susutnya 2 kilogram atau 10 persen. Ubah satu hal pada panen berikutnya, misalnya tempat menunggunya, lalu bandingkan.</p>
+<h2>Rencana Lumbung untuk mutu</h2>
+<p>Lumbung dirancang untuk menyortir setiap panen ke dalam tingkat mutu sebelum dijual, supaya pembeli tahu apa yang dibayar. Tahap awalnya disiapkan untuk cabai rawit merah, bawang merah, dan kangkung. Tomat belum termasuk. Layanan ini belum dibuka untuk umum.</p>
+<p>Perbaikan pertama di kebun mungkin hanya selembar peneduh. Pasang di dekat tempat menimbang, sebelum karung pertama terisi.</p>
+`},{judul:`Merawat tanah yang lelah saat pupuk terasa makin mahal`,ringkas:`Kenali tandanya, periksa pH, tambah bahan organik, lalu atur pergiliran tanaman sedikit demi sedikit.`,kategori:`Edukasi`,tanggal:`2026-12-23`,urut:`6`,draf:!1,id:`merawat-tanah-yang-lelah`,situs:`lumbung`,menit:5,html:`<p>Dulu dua karung pupuk sudah cukup. Sekarang takarannya ditambah, tetapi daunnya tetap pucat dan hasilnya tidak ikut naik. Setelah hujan, air menggenang. Dua hari panas, tanahnya mengeras dan retak.</p>
+<p>Banyak petani menyebutnya tanah capek. Sebutan itu cukup tepat. Tanah yang terus dipanen tanpa banyak dikembalikan perlahan kehilangan kemampuannya menyimpan air dan makanan bagi tanaman.</p>
+<p>Memulihkannya butuh beberapa musim. Kabar baiknya, pekerjaan ini bisa dimulai dari satu petak.</p>
+<h2>Periksa tanah sebelum membeli apa pun</h2>
+<p>Daun kuning bisa disebabkan kekurangan hara. Bisa juga karena akar tergenang, penyakit, atau tanah yang terlalu asam. Menambah pupuk tanpa tahu sebabnya sama seperti membeli obat hanya karena badan terasa tidak enak.</p>
+<p>Ambil cangkul dan lakukan tiga pemeriksaan ini:</p>
+<ol>
+<li><strong>Gali satu lubang sedalam mata cangkul.</strong> Lihat apakah ada lapisan keras yang membuat akar berbelok ke samping.</li>
+<li><strong>Remas segenggam tanah yang lembap.</strong> Tanah yang baik umumnya mudah pecah menjadi butiran. Tanah yang padat tetap menggumpal keras saat kering.</li>
+<li><strong>Tuang air ke lubang.</strong> Bandingkan dengan petak yang tanamannya lebih sehat. Kalau air bertahan jauh lebih lama, masalah pembuangan airnya perlu dibereskan dulu.</li>
+</ol>
+<p>Cari juga cacing dan sisa akar. Tidak menemukan cacing sekali bukan vonis, apalagi saat tanah sangat kering. Catat saja, lalu bandingkan pada musim berikutnya.</p>
+<h2>pH: angka kecil dengan pengaruh besar</h2>
+<p>pH menunjukkan tingkat keasaman. Angka 7 berarti netral, di bawahnya asam, dan di atasnya basa. Tanah yang terlalu asam atau terlalu basa membuat sebagian hara sulit diambil tanaman. Pupuknya ada di tanah, tetapi tidak banyak terpakai.</p>
+<p>Mintalah bantuan penyuluh untuk memakai alat uji tanah, atau kirim contoh tanah ke laboratorium. Ambil sedikit tanah dari beberapa titik dalam satu petak, buang rumput dan batunya, campur, lalu ambil sebagian. Jangan mengambil contoh dari bekas tumpukan pupuk atau pinggir jalan. Petak yang riwayatnya berbeda perlu contoh terpisah.</p>
+<p>Kalau hasilnya terlalu asam, kapur pertanian atau dolomit bisa disarankan. Takarannya bergantung pada jenis tanah, hasil uji, dan tanaman. Dua petak dengan pH sama bisa membutuhkan jumlah kapur yang berbeda. Karena itu, jangan sekadar meniru takaran tetangga.</p>
+<p>Kapur juga perlu waktu dan kelembapan untuk bekerja. Memberinya setiap musim tanpa memeriksa pH bisa membuat masalah baru.</p>
+<h2>Membuat kompos sampai benar-benar matang</h2>
+<p>Bahan organik membantu tanah menyimpan air, membuatnya lebih gembur, dan memberi makan kehidupan kecil di dalamnya. Sumbernya bisa jerami, daun, sisa sayuran, atau kotoran ternak.</p>
+<p>Cara sederhananya:</p>
+<ol>
+<li>Pilih tempat teduh yang tidak tergenang dan jauh dari sumur.</li>
+<li>Cacah bahan supaya lebih cepat lapuk.</li>
+<li>Campur bahan cokelat yang kering, seperti jerami, dengan bahan hijau atau kotoran ternak.</li>
+<li>Siram sampai lembap. Saat diremas, bahan terasa basah tetapi tidak mengucurkan air.</li>
+<li>Tutup dari hujan, lalu balik secara berkala supaya udara masuk.</li>
+<li>Tunggu sampai bentuk asalnya sulit dikenali, warnanya gelap, baunya seperti tanah, dan tumpukannya tidak lagi panas.</li>
+</ol>
+<p>Kalau baunya menyengat, biasanya terlalu basah atau kurang udara. Tambahkan bahan kering dan balik. Kalau tumpukannya diam saja, periksa apakah terlalu kering atau terlalu banyak jerami.</p>
+<p>Jangan memakai kotoran segar di dekat sayuran, terutama yang dimakan mentah, karena bisa membawa kuman penyakit. Jangan pula memasukkan plastik, minyak, kotoran anjing dan kucing, atau tanaman yang sakit parah. Tumpukan di rumah belum tentu cukup panas untuk mematikan penyakitnya.</p>
+<p>Kompos yang belum matang bisa mengganggu tanaman muda. Kalau ragu, simpan lebih lama atau coba dulu pada beberapa polibag.</p>
+<h2>Mengatur pergiliran tanaman</h2>
+<p>Cabai, tomat, dan terung masih satu keluarga. Menanam ketiganya bergantian belum cukup untuk memutus hama dan penyakit yang sama. Petaknya terlihat berganti, tetapi tamu yang tidak diundang tetap menemukan makanannya.</p>
+<p>Contoh urutan untuk satu petak:</p>
+<table>
+<thead>
+<tr>
+<th>Musim</th>
+<th>Tanaman</th>
+<th>Yang diperhatikan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pertama</td>
+<td>Cabai</td>
+<td>Catat titik tanaman layu</td>
+</tr>
+<tr>
+<td>Kedua</td>
+<td>Jagung</td>
+<td>Kembalikan sisa yang sehat</td>
+</tr>
+<tr>
+<td>Ketiga</td>
+<td>Kacang panjang</td>
+<td>Amati lagi tanda layu</td>
+</tr>
+<tr>
+<td>Keempat</td>
+<td>Sayuran daun</td>
+<td>Tambah kompos matang</td>
+</tr>
+</tbody></table>
+<p>Ini contoh, jadi sesuaikan dengan air, musim, dan pembeli di tempat Anda. Tanaman kacang-kacangan bisa bekerja sama dengan bakteri di akarnya untuk memanfaatkan nitrogen dari udara. Namun, kebutuhan hara lainnya tetap harus dipenuhi.</p>
+<p>Kalau petak pernah terserang layu parah, tanyakan urutan tanamnya kepada penyuluh. Sebagian penyakit tanah bertahan lama dan bisa menyerang tanaman dari beberapa keluarga. Satu musim jagung mungkin belum cukup.</p>
+<p>Bagaimana kalau cabai yang paling laku? Anda tidak harus berhenti menanamnya. Bagi lahan menjadi beberapa petak dan pindahkan cabainya bergiliran.</p>
+<h2>Membeli pupuk dengan melihat isinya</h2>
+<p>Harga pupuk bisa berubah, dan harga pupuk bersubsidi berbeda dengan yang tidak bersubsidi. Tanyakan syarat serta harga resminya di kios yang ditunjuk. Setelah itu, bandingkan isi haranya.</p>
+<p>Dengan angka contoh, ada dua karung berisi 50 kilogram:</p>
+<ul>
+<li>Pupuk A seharga Rp240.000 mengandung nitrogen 40 persen. Isinya 20 kilogram nitrogen, jadi biayanya Rp12.000 per kilogram nitrogen.</li>
+<li>Pupuk B seharga Rp150.000 mengandung nitrogen 20 persen. Isinya 10 kilogram nitrogen, jadi biayanya Rp15.000 per kilogram nitrogen.</li>
+</ul>
+<p>Karung B lebih murah, tetapi nitrogennya lebih mahal. Hitungan ini hanya adil bila yang Anda butuhkan memang nitrogen. Pupuk B mungkin membawa hara lain yang juga diperlukan.</p>
+<blockquote>
+<p>Tanah tidak membaca harga di karung, dan tanaman hanya memakai hara yang bisa dijangkau akarnya.</p>
+</blockquote>
+<p>Untuk mengurangi pupuk yang terbuang, bagi pemberiannya menurut umur tanaman, jangan menabur menjelang hujan lebat, dan dekatkan ke daerah akar tanpa menempel pada batang. Ikuti anjuran takaran untuk tanaman dan hasil uji tanah Anda.</p>
+<p>Kompos sebaiknya dilihat sebagai teman pupuk. Kandungan haranya lebih rendah dan berubah-ubah. Menghentikan semua pupuk sekaligus bisa menjatuhkan hasil, terutama pada tanah yang sudah lama bergantung.</p>
+<h2>Uji di petak kecil, lalu putuskan</h2>
+<p>Pilih dua petak yang ukuran, tanaman, dan airnya serupa. Petak pertama dirawat seperti biasa. Petak kedua mendapat satu perubahan, misalnya tambahan kompos matang. Kalau kompos, kapur, dan varietas diganti bersamaan, Anda tidak akan tahu mana yang berpengaruh.</p>
+<p>Catat biaya, berat panen, dan keadaan tanah setelah hujan. Dalam satu musim, perbedaannya mungkin kecil. Ulangi sebelum menerapkannya ke seluruh lahan.</p>
+<p>Sambil berjalan, kurangi kebiasaan yang membuat tanah kembali lelah. Jangan membakar jerami sehat, jangan membiarkan tanah telanjang terlalu lama, dan hindari mengolahnya saat sangat basah.</p>
+<h2>Biaya tanah ikut masuk harga panen</h2>
+<p>Kompos, kapur, dan masa istirahat lahan adalah biaya. Kalau harga jual tidak menutupnya, perawatan tanah akan selalu ditunda. Itu sebabnya Lumbung, layanan hasil panen yang sedang kami siapkan, ingin membantu petani melihat biaya tanam sebelum menentukan harga. Layanan ini belum dibuka untuk umum.</p>
+<p>Minggu ini, gali satu lubang di petak terbaik dan satu di petak terburuk. Letakkan tanahnya berdampingan. Perbedaan yang Anda lihat adalah catatan pertama untuk memulihkannya.</p>
 `}],dt=e=>new Date(`${e}T00:00:00`).toLocaleDateString(`id-ID`,{day:`numeric`,month:`long`,year:`numeric`}),ft=e=>h[e.situs]??b,pt=ut.length>0;function mt({d:e,kecuali:t}){let n=t?ut.filter(e=>e!==t).slice(0,3):e===b?ut.slice(0,6):ut;return n.length?w.jsx(`section`,{className:`artikel-daftar`,id:t?void 0:`artikel`,"aria-labelledby":`j-artikel`,children:w.jsxs(`div`,{className:`wadah`,children:[w.jsx(it,{id:`j-artikel`,judul:t?`Baca juga`:e===b?`Cerita dan pengetahuan dari ekosistem`:`Artikel ${e.nama}`}),w.jsx(`ul`,{children:n.map(t=>w.jsxs(`li`,{style:{"--accent":ft(t).aksen},children:[w.jsxs(`p`,{className:`artikel-info`,children:[w.jsx(`b`,{children:t.kategori}),e===b&&t.situs!==`chefgenie`?`${ft(t).nama}, `:``,dt(t.tanggal)]}),w.jsx(`h3`,{children:t.judul}),w.jsx(`p`,{children:t.ringkas}),w.jsx(nt,{href:ft(t)===e?`./artikel/${t.id}/`:`${g(ft(t))}artikel/${t.id}/`,"aria-label":`Baca: ${t.judul}`,children:`Baca artikel`})]},t.situs+t.id))})]})}):null}var ht=new URL(`alur-lumbung-BYld3kNx.webp`,import.meta.url).href,gt=new URL(`alur-pasaree-7xvOv38d.webp`,import.meta.url).href,_t=new URL(`alur-pawonee-mcNc1tcA.webp`,import.meta.url).href,vt=new URL(`alur-pedaree-MxTGH7-5.webp`,import.meta.url).href,yt=new URL(`alur-titeny-BCtvvCBZ.webp`,import.meta.url).href,bt=new URL(`alur-titipo-BtzFmUeu.webp`,import.meta.url).href,xt=new URL(`daun-zaRriPNJ.webp`,import.meta.url).href,St=Object.assign({"../aset/alur-lumbung.webp":ht,"../aset/alur-pasaree.webp":gt,"../aset/alur-pawonee.webp":_t,"../aset/alur-pedaree.webp":vt,"../aset/alur-titeny.webp":yt,"../aset/alur-titipo.webp":bt});function Ct({aktif:e,judul:t}){return w.jsxs(`section`,{className:`perjalanan`,id:`perjalanan`,"aria-labelledby":`j-perjalanan`,children:[w.jsx(`img`,{className:`daun kiri`,src:xt,alt:``,loading:`lazy`}),w.jsx(`img`,{className:`daun kanan`,src:xt,alt:``,loading:`lazy`}),w.jsxs(`div`,{className:`wadah`,children:[w.jsx(it,{id:`j-perjalanan`,label:`Perjalanan Pangan ChefGenie`,judul:t}),w.jsx(`ol`,{className:`alur`,children:y.map(([t,n],r)=>w.jsxs(`li`,{className:t===e?`aktif`:void 0,children:[w.jsx(`img`,{src:St[`../aset/alur-${t}.webp`],alt:``,width:`456`,height:`318`,loading:`lazy`}),w.jsxs(`div`,{children:[w.jsxs(`h3`,{children:[w.jsx(`span`,{className:`nomor`,children:r+1}),t===e?h[t].nama:w.jsx(`a`,{href:g(h[t]),children:h[t].nama})]}),w.jsx(`p`,{children:n})]})]},t))}),w.jsxs(`p`,{className:`siklus`,children:[w.jsx(lt,{n:`daur`}),w.jsxs(`span`,{children:[w.jsx(`b`,{children:`Siklus berkelanjutan:`}),` wawasan dari Titeny membantu keputusan produksi, distribusi, dan konsumsi berikutnya.`]})]}),w.jsx(`p`,{className:`catatan`,children:`Ini rancangan alur. Sambungan data dan transaksi antarlayanan masih kami siapkan.`})]})]})}var wt=Object.assign({"../aset/kartu-lumbung.webp":l,"../aset/kartu-pasaree.webp":u,"../aset/kartu-pawonee.webp":d,"../aset/kartu-pedaree.webp":f,"../aset/kartu-titeny.webp":p,"../aset/kartu-titipo.webp":m}),Tt=`lumbung`,Et=document.documentElement.dataset.artikel;c.createRoot(document.getElementById(`root`)).render(Et?w.jsx(function({d:e,id:t}){let n=ut.find(n=>n.id===t&&ft(n)===e),r=C.useRef(null),[i,a]=C.useState(null),[o,s]=C.useState(null);return C.useEffect(()=>{let e=()=>{let e=getSelection(),t=e.toString().replace(/\s+/g,` `).trim();if(e.isCollapsed||!r.current?.contains(e.anchorNode)||!r.current.contains(e.focusNode)||t.length<12||t.length>280)return a(null);let n=e.getRangeAt(0).getBoundingClientRect();a({teks:t,x:Math.min(Math.max(n.left+n.width/2,100),innerWidth-100)+scrollX,y:n.bottom+scrollY+12})};return document.addEventListener(`selectionchange`,e),()=>document.removeEventListener(`selectionchange`,e)},[]),w.jsxs(w.Fragment,{children:[w.jsx(at,{d:e,artikel:n,ajakan:[`#ajakan`,e===b?`Ikut Membangun`:`Beri Masukan`],menu:[[`#artikel`,`Artikel`],[`#perjalanan`,`Ekosistem`]]}),w.jsxs(`main`,{style:{"--accent":e.aksen},children:[w.jsxs(`article`,{className:`artikel`,children:[w.jsxs(`header`,{children:[w.jsx(rt,{ikon:e===b?`hemat`:n.situs,children:n.kategori}),w.jsx(`h1`,{children:n.judul}),w.jsx(`p`,{className:`pembuka-teks`,children:n.ringkas}),w.jsxs(`div`,{className:`artikel-alat`,children:[w.jsxs(`p`,{children:[dt(n.tanggal),`, `,n.menit,` menit baca`]}),w.jsx(k,{d:e,artikel:n,kelas:`tombol kedua`,children:`Bagikan artikel`})]})]}),w.jsx(`div`,{className:`prosa`,ref:r,dangerouslySetInnerHTML:{__html:n.html}}),w.jsx(`p`,{className:`petunjuk`,children:`Sorot satu kalimat untuk membagikannya sebagai gambar.`}),ut.length>1||w.jsxs(nt,{href:`#awal`,children:[`Kembali ke `,e.nama]})]}),w.jsx(mt,{d:e,kecuali:n}),w.jsx(ot,{d:e,judul:e===b?`Bergabung dengan Ekosistem ChefGenie`:e.ajakan[0],teks:e===b?`Mari bersama membangun masa depan pangan Indonesia yang lebih baik.`:e.ajakan[1]})]}),w.jsx(st,{d:e}),i&&!o&&w.jsx(`button`,{type:`button`,className:`tombol utama sorot`,style:{left:i.x,top:i.y},onMouseDown:e=>e.preventDefault(),onClick:()=>s(Ee(e,n,i.teks)),children:`Bagikan kutipan`}),o&&w.jsx(we,{it:o,tutup:()=>{s(null),a(null)}})]})},{d:h[Tt]??b,id:Et}):w.jsx(function({slug:e}){let t=h[e];return w.jsxs(w.Fragment,{children:[w.jsx(at,{d:t,ajakan:[`#ajakan`,`Beri Masukan`],menu:[[`#masalah`,`Masalah`],[`#cara`,`Cara Kerja`],[`#perjalanan`,`Ekosistem`],...pt?[[`#artikel`,`Artikel`]]:[]]}),w.jsxs(`main`,{style:{"--accent":t.aksen},children:[w.jsxs(`section`,{className:`hero hero-divisi`,id:`awal`,children:[w.jsx(`div`,{className:`hero-foto`,children:w.jsx(`img`,{src:wt[`../aset/kartu-${e}.webp`],width:`680`,height:`700`,fetchPriority:`high`,alt:`Ilustrasi ${t.nama}`})}),w.jsx(`div`,{className:`wadah`,children:w.jsxs(`div`,{className:`hero-teks`,children:[w.jsx(rt,{ikon:e,children:t.kategori}),w.jsx(`h1`,{children:t.judul}),w.jsx(`p`,{className:`pembuka-teks`,children:t.ringkas}),w.jsxs(`div`,{className:`deret`,children:[w.jsx(tt,{href:`#cara`,children:t.cta}),w.jsx(tt,{jenis:`kedua`,panah:!1,href:`#masalah`,children:`Masalah yang Diselesaikan`})]})]})})]}),w.jsx(`section`,{className:`masalah`,id:`masalah`,"aria-labelledby":`j-masalah`,children:w.jsxs(`div`,{className:`wadah`,children:[w.jsx(it,{id:`j-masalah`,label:`Masalah dan Jawaban`,judul:`Masalah yang kami lihat`,children:t.cerita}),w.jsx(`ul`,{children:t.jawaban.map(([e,n])=>w.jsxs(`li`,{children:[w.jsx(`h3`,{children:e}),w.jsxs(`p`,{children:[w.jsxs(`b`,{children:[`Jawaban `,t.nama]}),n]})]},e))})]})}),w.jsx(`section`,{className:`cara`,id:`cara`,"aria-labelledby":`j-cara`,children:w.jsxs(`div`,{className:`wadah`,children:[w.jsx(it,{id:`j-cara`,judul:`Cara kerjanya`}),w.jsx(`ol`,{children:t.langkah.map(([e,t],n)=>w.jsxs(`li`,{children:[w.jsx(`span`,{className:`nomor`,children:n+1}),w.jsx(`h3`,{children:e}),w.jsx(`p`,{children:t})]},e))})]})}),w.jsx(`section`,{className:`pengguna`,"aria-labelledby":`j-pengguna`,children:w.jsxs(`div`,{className:`wadah`,children:[w.jsxs(`div`,{children:[w.jsx(`h2`,{id:`j-pengguna`,children:`Untuk siapa`}),w.jsx(`dl`,{children:t.pengguna.map(([e,t])=>w.jsxs(`div`,{children:[w.jsx(`dt`,{children:e}),w.jsx(`dd`,{children:t})]},e))})]}),w.jsxs(`aside`,{children:[w.jsxs(`h2`,{children:[w.jsx(`span`,{className:`bulat`,children:w.jsx(lt,{n:e})}),`Sampai mana sekarang`]}),w.jsxs(`p`,{children:[t.nama,` masih berupa ide yang sedang kami siapkan, dan belum dibuka untuk umum.`]}),w.jsx(`p`,{children:t.mulai}),w.jsxs(nt,{href:_(t),children:[`Baca dokumen `,t.nama]})]})]})}),w.jsx(Ct,{aktif:e,judul:`${t.nama} dalam Ekosistem ChefGenie`}),w.jsx(mt,{d:t}),w.jsx(ot,{d:t,judul:t.ajakan[0],teks:t.ajakan[1]})]}),w.jsx(st,{d:t})]})},{slug:Tt}));
